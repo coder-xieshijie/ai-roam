@@ -315,40 +315,16 @@
           "example": "/dev-skills:review-rules Re-check this review comment: what's the basis, and what's the smallest fix?"
         },
         {
-          "name": "mr-for-human",
-          "title": "Read the code an agent wrote",
-          "description": "Turns a PR into a reading guide for people: first the core conclusions and what needs your judgment, then the design, the execution logic in pseudocode and the runtime constraints, and finally where to find the code.",
-          "example": "/dev-skills:mr-for-human Walk me through this PR: <link>"
-        },
-        {
           "name": "explain-as-fool",
           "title": "Explain it plainly",
           "description": "Explains a topic to someone who knows nothing about it, directly and without rhetoric. Reports that other Skills write for people follow its writing rules.",
           "example": "/dev-skills:explain-as-fool What is a thread pool?"
         },
         {
-          "name": "design-for-review",
-          "title": "A design people can review",
-          "description": "Turns requirements and design material into a self-contained technical review document: the problem, the overall design, the scope of the change and the trade-offs that need a decision.",
-          "example": "/dev-skills:design-for-review Turn the confirmed design into a review document"
-        },
-        {
-          "name": "plan-for-agents",
-          "title": "Turn decisions into a plan",
-          "description": "Creates, revises or checks a complete plan for agents to execute, from requirements and confirmed decisions down to steps, outputs and acceptance evidence.",
-          "example": "/dev-skills:plan-for-agents Write a self-contained plan from the confirmed spec"
-        },
-        {
           "name": "agent-prompt-rules",
           "title": "Rules for writing to agents",
           "description": "Rules for writing and reviewing prompts for agents, multi-agent pipelines and SKILL.md files, each linked to the Anthropic or OpenAI source it rests on.",
           "example": "/dev-skills:agent-prompt-rules Review this SKILL.md against the rules"
-        },
-        {
-          "name": "recon-to-contract",
-          "title": "Turn research into a contract",
-          "description": "Turns a comparison of two or more external references into one executable contract with evidence, decisions and acceptance criteria.",
-          "example": "/dev-skills:recon-to-contract Compare these three open-source implementations and produce a migration contract"
         }
       ]
     }
