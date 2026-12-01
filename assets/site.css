@@ -4,7 +4,7 @@
   font-family: "Roam WenKai";
   font-weight: 400;
   font-display: swap;
-  src: url("./fonts/wenkai.woff2?v=28699045090a") format("woff2");
+  src: url("./fonts/wenkai.woff2?v=ad210456b7f7") format("woff2");
 }
 @font-face {
   font-family: "Roam Mono";
@@ -1120,10 +1120,5 @@ html[lang="en"] {
   }
   .nav {
     gap: 14px;
-  }
-}
-@media (max-width: 359px) {
-  .brand img {
-    display: none;
   }
 }
