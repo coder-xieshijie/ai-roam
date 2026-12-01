@@ -145,19 +145,19 @@
       "repoLink": "View source",
       "installLink": "Install and use",
       "flowTitle": "How a requirement gets done",
-      "flowIntro": "Each repository is prepared once. After that, every requirement goes through definition and delivery. Gaps a run exposes in the repository are listed in the PR, and you decide whether to address them in the repository or in the Skills.",
+      "flowIntro": "Each repository is prepared once. After that, every requirement goes through definition and delivery.",
       "flowItem": "{title}. You: {you}.",
       "flowNote": "A few rules hold throughout. Every decision a person has to make, and every acceptance requirement, is settled at the start. At the end, a model from another family verifies against the acceptance criteria. In between, one owner does the work. Irreversible operations stay with you: merging, force-pushing a shared branch, deleting shared data, sending external messages, changing a shared environment.",
       "skillYou": "What you do: {you}.",
       "skillSourceLink": "Read the SKILL.md",
       "supportTitle": "Also used in the workflow",
-      "supportIntro": "Reviews, PR reading and reports in the workflow use these three Skills. Each also works on its own.",
+      "supportIntro": "Reviews and reports in the workflow use these two Skills. Each also works on its own.",
       "standaloneTitle": "Use them on their own",
       "standaloneIntro": "Not part of the delivery workflow. Call them for the task at hand.",
       "installTitle": "Install and call",
       "installParagraphsHtml": [
         "Installed as a plugin, the Skills are namespaced: <code>/dev-skills:core-grill</code> in MCode and Claude Code, <code>$dev-skills:core-grill</code> in Codex. Linked from a clone, they have no namespace: <code>/core-grill</code> or <code>$core-grill</code>. Use one or the other, not both.",
-        "In Claude Code and Codex, the agent can also call core-spec on its own once a discussion is finished; the other Skills are manual-only. MCode doesn't read that setting yet, so calling Skills by name is the safer choice."
+        "In Claude Code and Codex, the agent can also call core-spec, explain-as-fool, cross-review and tech-diagram on its own when they fit; the other Skills are manual-only. MCode doesn't read that setting yet, so calling Skills by name is the safer choice."
       ],
       "installButton": "See the install steps",
       "prereqTitle": "Before you start",
@@ -274,13 +274,13 @@
       "type": "REQUIREMENT TO PR",
       "summary": "From requirement to a verified, mergeable PR: a set of Skills for coding agents.",
       "detail": "First, give the repository a verification environment the agent can start, operate and observe on its own. After that, one agent takes each requirement from start to finish and proves the result in the running app, and a model from another family verifies it independently. You step in at three points: confirm the decisions, confirm the acceptance criteria, and read the decision list before you merge.",
-      "updateNote": "dev-skills · rewritten around the requirement-to-PR workflow",
+      "updateNote": "dev-skills · Skill list updated for 0.22.0",
       "catalog": [
         {
           "name": "repo-readiness",
           "step": "A Readiness",
           "title": "Let agents verify on their own",
-          "description": "Done once per repository. Sets up the project's own verification Skill: agents can start, operate and observe the app from its own worktree, with feature maps of numbered criteria, scenario scripts, smoke tests, and a structure check in CI. Whatever the repository can't answer, it asks you in one batch.",
+          "description": "Done once per repository, or to bring an existing verification Skill and feature maps up to this format. Sets up the project's own verification Skill: isolated control commands for every entry point, so agents can start, operate and observe the app from a worktree, with feature maps of numbered criteria, scenario scripts with a runner, smoke tests, and a structure check in CI. Whatever the repository can't answer, it asks you in one batch.",
           "you": "once per repository, answer what the repository can't tell it",
           "example": "/dev-skills:repo-readiness The next requirement is <link or text>"
         },
@@ -288,7 +288,7 @@
           "name": "core-grill",
           "step": "B Define",
           "title": "Ask what only you can decide",
-          "description": "At the start of a requirement, asks in rounds about the decisions that change what users see: interactions, copy, defaults, entry points, whether data can be lost. Each question comes with options, consequences and a recommendation. The agent settles implementation details itself and records them as defaults. It ends with a decision summary.",
+          "description": "At the start of a requirement, asks in rounds about the decisions that change what users see: interactions, copy, defaults, entry points, whether data can be lost. Each question comes with options, consequences and a recommendation. The agent settles implementation details itself and records them as defaults. It records the terms and ends with a decision summary for core-spec; a small requirement that touches no risky area can take the quick path and be implemented in the same session once you confirm.",
           "you": "answer the questions and confirm the decision summary once",
           "example": "/dev-skills:core-grill The requirement is <link or text>; put the requirement documents in <requirement directory>/"
         },
@@ -296,7 +296,7 @@
           "name": "core-spec",
           "step": "B Define",
           "title": "Write down decisions and acceptance criteria",
-          "description": "Turns the decision summary into spec.md (decisions and constraints) and verify.md (acceptance requirements), and has a model from another family check them clause by clause. Once you confirm, both files are frozen and committed to the feature branch, and a draft PR is opened. It can also produce just spec.md.",
+          "description": "Turns the discussion and the decision summary into spec.md (decisions and constraints) and verify.md (acceptance requirements for automated delivery, including the verification depth: light or full), and has a model from another family check them clause by clause. Once you confirm, both files are frozen and committed to the feature branch, and a draft PR is opened. It can also produce just spec.md.",
           "you": "confirm spec.md and verify.md once",
           "example": "/dev-skills:core-spec Write spec.md and verify.md from the decision summary"
         },
@@ -307,6 +307,12 @@
           "description": "From the frozen spec and verify, one owner implements milestone by milestone and runs the scenarios in the running app. Before a decision, it consults a model from another family, then makes the call and lists it at the top of the PR. Finally, a model from another family verifies the final code independently, and the owner works through CI and review until the PR can be merged.",
           "you": "read the decision list before merging, then merge",
           "example": "/dev-skills:deliver Take over <draft PR link>"
+        },
+        {
+          "name": "cross-review",
+          "title": "Cross review by two model families",
+          "description": "Cross-reviews an existing PR, branch or commit range: a fresh subagent and a model from another family review it independently, then cross-examine each other's findings, and the main agent settles them into one ledger. When asked, it fixes the confirmed findings with one commit each.",
+          "example": "/dev-skills:cross-review Cross-review this PR: <link>"
         },
         {
           "name": "review-rules",
@@ -323,8 +329,14 @@
         {
           "name": "agent-prompt-rules",
           "title": "Rules for writing to agents",
-          "description": "Rules for writing and reviewing prompts for agents, multi-agent pipelines and SKILL.md files, each linked to the Anthropic or OpenAI source it rests on.",
+          "description": "Rules and a change process for writing, changing and reviewing prompts for agents, multi-agent pipelines, SKILL.md files and instruction files such as AGENTS.md and CLAUDE.md, each rule linked to the Anthropic or OpenAI source it rests on.",
           "example": "/dev-skills:agent-prompt-rules Review this SKILL.md against the rules"
+        },
+        {
+          "name": "tech-diagram",
+          "title": "Hand-drawn technical diagrams",
+          "description": "Plans the figures a document needs, then draws hand-drawn style technical diagrams from the sources it is given: architecture with trust zones, request and data flows, sequences, lifecycles. Each comes as an editable HTML source and a PNG whose layout a script checks, compared against the text it illustrates.",
+          "example": "/dev-skills:tech-diagram Draw an architecture diagram for this design doc: <path>"
         }
       ]
     }
