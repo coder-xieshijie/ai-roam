@@ -1,10 +1,6 @@
 {
-  "name": "Shijie Xie",
-  "description": "Shijie Xie builds coding agents at MiniMax and writes about shipping real work with them: the tools, the workflow and what changed along the way.",
-  "x": {
-    "handle": "@world_0618",
-    "url": "https://x.com/world_0618"
-  },
+  "name": "ShiJie Xie",
+  "description": "ShiJie Xie, senior engineer on MiniMax Code. I build MCode and use it to make new stuff: videos and games.",
   "ui": {
     "skip": "Skip to content",
     "navLabel": "Main navigation",
@@ -22,14 +18,23 @@
         "About"
       ]
     ],
-    "homeLabel": "Shijie Xie, home",
+    "homeLabel": "ShiJie Xie, home",
     "brandSub": "SHIJIE / KEEP ROAMING",
     "languageLabel": "Language",
     "github": "GitHub",
-    "x": "X",
+    "platforms": [
+      [
+        "github",
+        "GitHub"
+      ],
+      [
+        "x",
+        "X"
+      ]
+    ],
     "footerTitle": "Keep exploring.",
     "footerText": "New English writing goes on X. Code lives on GitHub.",
-    "copyright": "© 2026 Shijie Xie · AI ROAM",
+    "copyright": "© 2026 ShiJie Xie · AI ROAM",
     "aboutMe": "About me",
     "reviewedOn": "Description checked on",
     "viewRevision": "View the source revision"
@@ -37,14 +42,14 @@
   "home": {
     "hero": {
       "eyebrow": "NOTES FROM SHIPPING WITH CODING AGENTS",
-      "titleHtml": "Hand the work to agents.<br><span>Make the decisions.</span>",
-      "descriptionHtml": "Been through every shift in AI coding: prompts, context, harness. <br>This is where I keep the tools I built and the notes from each.",
+      "titleHtml": "I build MCode,<br>and use it <span>to make new stuff.</span>",
+      "descriptionHtml": "Videos and games are still in the works; they'll go up here once they're done.<br>For now, you'll find my open-source Skills and my writing.",
       "primary": "Start exploring",
       "secondary": "Read the article",
       "secondaryPath": "writing/stop-babysitting-coding-agents/",
-      "avatarAlt": "Shijie Xie",
-      "greeting": "Hi, I'm Shijie Xie.",
-      "role": "I work on agents at MiniMax, currently on MiniMax Code Agent, and I write down what I learn along the way.",
+      "avatarAlt": "ShiJie Xie",
+      "greeting": "Hi, I'm ShiJie Xie.",
+      "role": "Senior engineer on MiniMax Code.",
       "aboutLink": "About me",
       "bottom": "Some tools, some notes, and a few ideas still in progress.",
       "scrollLabel": "Scroll down"
@@ -100,12 +105,12 @@
           "time": "2025 — 2026"
         },
         {
-          "title": "Agents",
+          "title": "MiniMax Code",
           "org": "MiniMax",
           "time": "2026 — now"
         }
       ],
-      "signature": "Shijie Xie / AI Roam"
+      "signature": "ShiJie Xie / AI Roam"
     },
     "contributions": {
       "eyebrow": "CONTRIBUTING IN THE OPEN",
@@ -124,9 +129,7 @@
     "closing": {
       "eyebrow": "THERE IS ALWAYS ANOTHER PAGE",
       "titleHtml": "Stay curious.<br><em>See you on the next one.</em>",
-      "text": "New English writing goes on X. Code lives on GitHub.",
-      "github": "Find me on GitHub",
-      "x": "Follow on X"
+      "text": "New English writing goes on X. Code lives on GitHub."
     },
     "replay": "Back to the start"
   },
@@ -145,19 +148,19 @@
       "repoLink": "View source",
       "installLink": "Install and use",
       "flowTitle": "How a requirement gets done",
-      "flowIntro": "Each repository is prepared once. After that, every requirement goes through definition and delivery. Gaps a run exposes in the repository are listed in the PR, and you decide whether to address them in the repository or in the Skills.",
+      "flowIntro": "Each repository is prepared once. After that, every requirement goes through definition and delivery.",
       "flowItem": "{title}. You: {you}.",
       "flowNote": "A few rules hold throughout. Every decision a person has to make, and every acceptance requirement, is settled at the start. At the end, a model from another family verifies against the acceptance criteria. In between, one owner does the work. Irreversible operations stay with you: merging, force-pushing a shared branch, deleting shared data, sending external messages, changing a shared environment.",
       "skillYou": "What you do: {you}.",
       "skillSourceLink": "Read the SKILL.md",
       "supportTitle": "Also used in the workflow",
-      "supportIntro": "Reviews, PR reading and reports in the workflow use these three Skills. Each also works on its own.",
+      "supportIntro": "Reviews and reports in the workflow use these two Skills. Each also works on its own.",
       "standaloneTitle": "Use them on their own",
       "standaloneIntro": "Not part of the delivery workflow. Call them for the task at hand.",
       "installTitle": "Install and call",
       "installParagraphsHtml": [
         "Installed as a plugin, the Skills are namespaced: <code>/dev-skills:core-grill</code> in MCode and Claude Code, <code>$dev-skills:core-grill</code> in Codex. Linked from a clone, they have no namespace: <code>/core-grill</code> or <code>$core-grill</code>. Use one or the other, not both.",
-        "In Claude Code and Codex, the agent can also call core-spec on its own once a discussion is finished; the other Skills are manual-only. MCode doesn't read that setting yet, so calling Skills by name is the safer choice."
+        "In Claude Code and Codex, the agent can also call core-spec, explain-as-fool, cross-review and tech-diagram on its own when they fit; the other Skills are manual-only. MCode doesn't read that setting yet, so calling Skills by name is the safer choice."
       ],
       "installButton": "See the install steps",
       "prereqTitle": "Before you start",
@@ -188,7 +191,7 @@
     },
     "article": {
       "breadcrumb": "Writing",
-      "author": "Shijie Xie",
+      "author": "ShiJie Xie",
       "published": "Published",
       "reading": "{reading} read",
       "tocLabel": "Table of contents",
@@ -203,11 +206,11 @@
     },
     "about": {
       "title": "About",
-      "description": "I'm Shijie Xie. I build coding agents at MiniMax and write about using them for real work.",
+      "description": "I'm ShiJie Xie, a senior engineer on MiniMax Code. I build MCode and use it to make new stuff: videos and games.",
       "eyebrow": "ABOUT / SHIJIE XIE",
-      "h1Html": "I build coding agents,<br>and ship my own work with them.",
-      "lead": "I'm Shijie Xie. I build coding agents at MiniMax, then use them to ship my own work. Been through every shift in AI coding: prompts, context, harness. This site keeps my public work and the notes from each.",
-      "avatarAlt": "Shijie Xie",
+      "h1Html": "Exploring AI, and new<br>ways to work and grow.",
+      "lead": "I'm ShiJie Xie, a senior engineer on MiniMax Code. I build MCode and use it to make new stuff: videos and games. This site keeps my public work and my writing.",
+      "avatarAlt": "ShiJie Xie",
       "careTitle": "What I keep coming back to",
       "careParagraphs": [
         "Across several jobs, I've kept coming back to one question: how can developers get more done? From developer productivity to code intelligence to AI coding, the tools changed, and so did the calls I had to make.",
@@ -218,7 +221,7 @@
         {
           "time": "2026 — now",
           "org": "MiniMax",
-          "text": "Agent engineering. Currently working on MiniMax Code Agent."
+          "text": "Senior engineer on MiniMax Code."
         },
         {
           "time": "2025 — 2026",
@@ -262,10 +265,7 @@
         }
       ],
       "contactTitle": "Find me",
-      "contactHtml": "Code and open-source projects are on GitHub. New English writing goes on X, where I'm <a href=\"https://x.com/world_0618\">@world_0618</a>. I also write in Chinese on the WeChat official account {wechat}.",
-      "githubLink": "GitHub profile",
-      "xLink": "Follow on X",
-      "writingLink": "Read my writing"
+      "contactHtml": "Code is on GitHub, and new English writing goes on X. My Chinese posts are on WeChat and Xiaohongshu."
     }
   },
   "projects": [
@@ -274,13 +274,13 @@
       "type": "REQUIREMENT TO PR",
       "summary": "From requirement to a verified, mergeable PR: a set of Skills for coding agents.",
       "detail": "First, give the repository a verification environment the agent can start, operate and observe on its own. After that, one agent takes each requirement from start to finish and proves the result in the running app, and a model from another family verifies it independently. You step in at three points: confirm the decisions, confirm the acceptance criteria, and read the decision list before you merge.",
-      "updateNote": "dev-skills · rewritten around the requirement-to-PR workflow",
+      "updateNote": "dev-skills · Skill list updated for 0.22.0",
       "catalog": [
         {
           "name": "repo-readiness",
           "step": "A Readiness",
           "title": "Let agents verify on their own",
-          "description": "Done once per repository. Sets up the project's own verification Skill: agents can start, operate and observe the app from its own worktree, with feature maps of numbered criteria, scenario scripts, smoke tests, and a structure check in CI. Whatever the repository can't answer, it asks you in one batch.",
+          "description": "Done once per repository, or to bring an existing verification Skill and feature maps up to this format. Sets up the project's own verification Skill: isolated control commands for every entry point, so agents can start, operate and observe the app from a worktree, with feature maps of numbered criteria, scenario scripts with a runner, smoke tests, and a structure check in CI. Whatever the repository can't answer, it asks you in one batch.",
           "you": "once per repository, answer what the repository can't tell it",
           "example": "/dev-skills:repo-readiness The next requirement is <link or text>"
         },
@@ -288,7 +288,7 @@
           "name": "core-grill",
           "step": "B Define",
           "title": "Ask what only you can decide",
-          "description": "At the start of a requirement, asks in rounds about the decisions that change what users see: interactions, copy, defaults, entry points, whether data can be lost. Each question comes with options, consequences and a recommendation. The agent settles implementation details itself and records them as defaults. It ends with a decision summary.",
+          "description": "At the start of a requirement, asks in rounds about the decisions that change what users see: interactions, copy, defaults, entry points, whether data can be lost. Each question comes with options, consequences and a recommendation. The agent settles implementation details itself and records them as defaults. It records the terms and ends with a decision summary for core-spec; a small requirement that touches no risky area can take the quick path and be implemented in the same session once you confirm.",
           "you": "answer the questions and confirm the decision summary once",
           "example": "/dev-skills:core-grill The requirement is <link or text>; put the requirement documents in <requirement directory>/"
         },
@@ -296,7 +296,7 @@
           "name": "core-spec",
           "step": "B Define",
           "title": "Write down decisions and acceptance criteria",
-          "description": "Turns the decision summary into spec.md (decisions and constraints) and verify.md (acceptance requirements), and has a model from another family check them clause by clause. Once you confirm, both files are frozen and committed to the feature branch, and a draft PR is opened. It can also produce just spec.md.",
+          "description": "Turns the discussion and the decision summary into spec.md (decisions and constraints) and verify.md (acceptance requirements for automated delivery, including the verification depth: light or full), and has a model from another family check them clause by clause. Once you confirm, both files are frozen and committed to the feature branch, and a draft PR is opened. It can also produce just spec.md.",
           "you": "confirm spec.md and verify.md once",
           "example": "/dev-skills:core-spec Write spec.md and verify.md from the decision summary"
         },
@@ -309,16 +309,16 @@
           "example": "/dev-skills:deliver Take over <draft PR link>"
         },
         {
+          "name": "cross-review",
+          "title": "Cross review by two model families",
+          "description": "Cross-reviews an existing PR, branch or commit range: a fresh subagent and a model from another family review it independently, then cross-examine each other's findings, and the main agent settles them into one ledger. When asked, it fixes the confirmed findings with one commit each.",
+          "example": "/dev-skills:cross-review Cross-review this PR: <link>"
+        },
+        {
           "name": "review-rules",
           "title": "Review against clear criteria",
           "description": "Five criteria for reviewing code and designs, re-checking review comments and judging fixes: correct and complete, the minimal necessary change, complexity that matches the benefit, enough extensibility, and a clear division of responsibilities.",
           "example": "/dev-skills:review-rules Re-check this review comment: what's the basis, and what's the smallest fix?"
-        },
-        {
-          "name": "mr-for-human",
-          "title": "Read the code an agent wrote",
-          "description": "Turns a PR into a reading guide for people: first the core conclusions and what needs your judgment, then the design, the execution logic in pseudocode and the runtime constraints, and finally where to find the code.",
-          "example": "/dev-skills:mr-for-human Walk me through this PR: <link>"
         },
         {
           "name": "explain-as-fool",
@@ -327,28 +327,16 @@
           "example": "/dev-skills:explain-as-fool What is a thread pool?"
         },
         {
-          "name": "design-for-review",
-          "title": "A design people can review",
-          "description": "Turns requirements and design material into a self-contained technical review document: the problem, the overall design, the scope of the change and the trade-offs that need a decision.",
-          "example": "/dev-skills:design-for-review Turn the confirmed design into a review document"
-        },
-        {
-          "name": "plan-for-agents",
-          "title": "Turn decisions into a plan",
-          "description": "Creates, revises or checks a complete plan for agents to execute, from requirements and confirmed decisions down to steps, outputs and acceptance evidence.",
-          "example": "/dev-skills:plan-for-agents Write a self-contained plan from the confirmed spec"
-        },
-        {
           "name": "agent-prompt-rules",
           "title": "Rules for writing to agents",
-          "description": "Rules for writing and reviewing prompts for agents, multi-agent pipelines and SKILL.md files, each linked to the Anthropic or OpenAI source it rests on.",
+          "description": "Rules and a change process for writing, changing and reviewing prompts for agents, multi-agent pipelines, SKILL.md files and instruction files such as AGENTS.md and CLAUDE.md, each rule linked to the Anthropic or OpenAI source it rests on.",
           "example": "/dev-skills:agent-prompt-rules Review this SKILL.md against the rules"
         },
         {
-          "name": "recon-to-contract",
-          "title": "Turn research into a contract",
-          "description": "Turns a comparison of two or more external references into one executable contract with evidence, decisions and acceptance criteria.",
-          "example": "/dev-skills:recon-to-contract Compare these three open-source implementations and produce a migration contract"
+          "name": "tech-diagram",
+          "title": "Hand-drawn technical diagrams",
+          "description": "Plans the figures a document needs, then draws hand-drawn style technical diagrams from the sources it is given: architecture with trust zones, request and data flows, sequences, lifecycles. Each comes as an editable HTML source and a PNG whose layout a script checks, compared against the text it illustrates.",
+          "example": "/dev-skills:tech-diagram Draw an architecture diagram for this design doc: <path>"
         }
       ]
     }

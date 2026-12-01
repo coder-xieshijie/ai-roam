@@ -90,8 +90,8 @@ for (const file of htmlFiles) {
     alternates: Object.fromEntries([...head.matchAll(/<link rel="alternate"[^>]*>/g)].map(([tag]) => [attrs(tag).hreflang, attrs(tag).href])),
   });
 }
-// Chinese text allowed on English pages: filing numbers, the WeChat account name, links to Chinese pages.
-const allowedChinese = [site.filing.icp, site.filing.police, site.wechat, "中文", english.pages.writing.otherLink, english.pages.article.translation].filter(Boolean).sort((a, b) => b.length - a.length);
+// Chinese text allowed on English pages: filing numbers and links to Chinese pages.
+const allowedChinese = [site.filing.icp, site.filing.police, "中文", english.pages.writing.otherLink, english.pages.article.translation].filter(Boolean).sort((a, b) => b.length - a.length);
 for (const [url, p] of pagesByUrl) {
   const name = p.file.slice(root.length + 1);
   const isEnglish = name.startsWith("en/");

@@ -1,9 +1,12 @@
 {
   "name": "自用网站",
-  "tagline": "帮技术人把 AI 变成工作能力、判断力和职业杠杆。",
-  "description": "这里记录我做的 Agent 工具、开发实践，以及对工作与成长的思考。",
-  "github": "https://github.com/coder-xieshijie",
-  "wechat": "AI游民谢世杰",
+  "description": "谢世杰，MiniMax Code 高级研发工程师。我开发 MCode，也用 MCode 做点新鲜玩意：视频、游戏。",
+  "platforms": {
+    "github": "https://github.com/coder-xieshijie",
+    "x": "https://x.com/world_0618",
+    "wechat": "AI游民谢世杰",
+    "xiaohongshu": "https://www.xiaohongshu.com/user/profile/63d71be8000000002702a4fc"
+  },
   "avatar": "https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/site/xieshijie-avatar.jpg",
   "filing": {
     "domain": "xieshijie.cn",
@@ -34,7 +37,24 @@
     "github": "GitHub",
     "footerTitle": "继续探索。",
     "footerText": "探索 AI，也探索工作与成长的新可能。",
-    "wechatLabel": "公众号",
+    "platforms": [
+      [
+        "github",
+        "GitHub"
+      ],
+      [
+        "x",
+        "X"
+      ],
+      [
+        "wechat",
+        "公众号"
+      ],
+      [
+        "xiaohongshu",
+        "小红书"
+      ]
+    ],
     "copied": "已复制公众号名称，可在微信中搜索。",
     "copyFallback": "请在微信中搜索：{name}",
     "copyright": "© 2026 谢世杰 · AI ROAM",
@@ -45,14 +65,14 @@
   "home": {
     "hero": {
       "eyebrow": "A PERSONAL JOURNAL OF MAKING & LEARNING",
-      "titleHtml": "带着好奇心，<br>把想法<span>做出来。</span>",
-      "descriptionHtml": "帮技术人把 AI 变成工作能力、判断力和职业杠杆。<br>这里是我的作品、实践，以及一路探索的记录。",
+      "titleHtml": "我开发 MCode，<br>也用 MCode <span>做点新鲜玩意。</span>",
+      "descriptionHtml": "视频和游戏还在做，做好了放上来。<br>现在这里有我开源的 Skills 和写过的文章。",
       "primary": "开始探索",
       "secondary": "先读一篇文章",
       "secondaryPath": "writing/",
       "avatarAlt": "谢世杰",
       "greeting": "你好，我是谢世杰。",
-      "role": "Agent 研发，目前参与 MiniMax Code Agent 的研发，也是一名持续记录的 AI 探索者。",
+      "role": "MiniMax Code 高级研发工程师。",
       "aboutLink": "关于我",
       "bottom": "一些作品，一些笔记，还有尚未写完的想法。",
       "scrollLabel": "向下探索"
@@ -108,7 +128,7 @@
           "time": "2025 — 2026"
         },
         {
-          "title": "Agent",
+          "title": "MiniMax Code",
           "org": "MiniMax",
           "time": "2026 — 现在"
         }
@@ -132,8 +152,7 @@
     "closing": {
       "eyebrow": "THERE IS ALWAYS ANOTHER PAGE",
       "titleHtml": "保持好奇，<br><em>下一段旅程再见。</em>",
-      "text": "探索 AI，也探索工作与成长的新可能。",
-      "github": "在 GitHub 相遇"
+      "text": "探索 AI，也探索工作与成长的新可能。"
     },
     "replay": "回到起点"
   },
@@ -152,19 +171,19 @@
       "repoLink": "查看源码",
       "installLink": "安装与使用",
       "flowTitle": "一个需求怎样走完",
-      "flowIntro": "每个仓库先做一次准备，之后每个需求依次经过定义和交付；这次暴露出的仓库缺口，列在 PR 里，由你决定补回仓库还是 Skill。",
+      "flowIntro": "每个仓库先做一次准备，之后每个需求依次经过定义和交付。",
       "flowItem": "{title}。你：{you}。",
       "flowNote": "几条约定贯穿全程：要人决定的事和验收要求在开头定全，结尾由另一家模型按验收标准验证，中间交给一个 owner 做完；合入、强推共享分支、删除共享数据、对外发消息、改共享环境，这些不可逆操作留给你。",
       "skillYou": "你要做的：{you}。",
       "skillSourceLink": "阅读 Skill 原文",
       "supportTitle": "流程里也会用到",
-      "supportIntro": "评审、读 PR 和写报告时，流程会沿用下面三个 Skill；它们也可以单独调用。",
+      "supportIntro": "评审和写报告时，流程会沿用下面两个 Skill；它们也可以单独调用。",
       "standaloneTitle": "可以单独使用",
       "standaloneIntro": "不在交付流程里，按手头的任务单独调用。",
       "installTitle": "安装与调用",
       "installParagraphsHtml": [
         "以插件安装时，Skill 带命名空间：MCode 和 Claude Code 写 <code>/dev-skills:core-grill</code>，Codex 写 <code>$dev-skills:core-grill</code>。从克隆把 Skill 目录链接到本机时没有命名空间，写 <code>/core-grill</code> 或 <code>$core-grill</code>。两种方式二选一。",
-        "在 Claude Code 和 Codex 里，core-spec 也可以在讨论结束后由 Agent 主动调用，其余 Skill 只支持手动调用。MCode 目前不读这个设置，按名字调用更稳妥。"
+        "在 Claude Code 和 Codex 里，core-spec、explain-as-fool、cross-review 和 tech-diagram 也可以由 Agent 按需要主动调用，其余 Skill 只支持手动调用。MCode 目前不读这个设置，按名字调用更稳妥。"
       ],
       "installButton": "查看安装步骤",
       "prereqTitle": "使用前的前提",
@@ -207,10 +226,10 @@
     },
     "about": {
       "title": "关于我",
-      "description": "我叫谢世杰，关注 AI Agent、开发者工具，以及技术人的工作与成长。",
+      "description": "我叫谢世杰，MiniMax Code 高级研发工程师。我开发 MCode，也用 MCode 做点新鲜玩意：视频、游戏。",
       "eyebrow": "ABOUT / 谢世杰",
       "h1Html": "探索 AI，也探索<br>工作与成长的新可能。",
-      "lead": "我叫谢世杰。做开发者工具，也写下实践中的方法与判断。这里是我的个人主页，记录公开作品与个人观点。",
+      "lead": "我叫谢世杰，MiniMax Code 高级研发工程师。我开发 MCode，也用 MCode 做点新鲜玩意：视频、游戏。这里放我公开的作品和文章。",
       "avatarAlt": "谢世杰",
       "careTitle": "始终关心的事",
       "careParagraphs": [
@@ -222,7 +241,7 @@
         {
           "time": "2026 — 现在",
           "org": "MiniMax",
-          "text": "MiniMax Agent 研发。"
+          "text": "MiniMax Code 高级研发工程师。"
         },
         {
           "time": "2025 — 2026",
@@ -266,9 +285,7 @@
         }
       ],
       "contactTitle": "找到我",
-      "contactHtml": "开源项目与代码放在 GitHub。文章和实践也会在公众号「{wechat}」分享；你可以通过页脚复制名称，在微信中搜索。",
-      "githubLink": "GitHub 主页",
-      "writingLink": "读我的文章"
+      "contactHtml": "代码放在 GitHub，英文内容发在 X，中文内容发在公众号和小红书。公众号名称可以点下面的按钮复制，再到微信里搜索。"
     }
   },
   "projects": [
@@ -279,16 +296,16 @@
       "summary": "从需求到验证过、可合入的 PR：一套给编程 Agent 用的 Skills。",
       "detail": "先给仓库搭一个 Agent 能自己启动、操作、观察的验证环境；之后每个需求由一个 Agent 从头做到尾，在运行的应用里证明结果，再由另一家模型独立验证。人只在三处介入：确认决定，确认验收标准，合入前读一遍决定清单。",
       "repo": "https://github.com/coder-xieshijie/dev-skills",
-      "revision": "2254db66bfd8f1baa50eb76fe5ca7875905ada56",
-      "updated": "2026-10-13",
-      "updateNote": "dev-skills · 更新为从需求到可合入 PR 的流程",
+      "revision": "7718e28373f29153853c9d57034eec502638a551",
+      "updated": "2026-12-01",
+      "updateNote": "dev-skills · Skill 清单对齐 0.22.0",
       "catalog": [
         {
           "name": "repo-readiness",
           "group": "flow",
           "step": "A 仓库准备",
           "title": "让 Agent 能自己验证",
-          "description": "每个仓库做一次。搭好项目自己的验证 Skill：Agent 能在 worktree 里隔离地启动、操作、观察应用；配上带判据编号的功能地图、场景脚本、冒烟集，以及 CI 里的结构检查。仓库里查不到的事，一次问清。",
+          "description": "每个仓库做一次，也可以把已有的验证 Skill 和功能地图升级到这个格式。搭好项目自己的验证 Skill：每个入口都有隔离的控制命令，Agent 能在 worktree 里启动、操作、观察应用；配上带判据编号的功能地图、场景脚本与 runner、冒烟集，以及 CI 里的结构检查。仓库里查不到的事，一次问清。",
           "you": "每个仓库一次，回答仓库里查不到的事",
           "example": "/dev-skills:repo-readiness 下一个需求是 <链接或原文>"
         },
@@ -297,7 +314,7 @@
           "group": "flow",
           "step": "B 定义",
           "title": "把要你定的事问清楚",
-          "description": "需求开始时逐轮追问会改变用户可见结果的决定，比如交互、文案、默认值、入口、数据会不会丢。每个问题给出选项、后果和推荐答案；实现细节由 Agent 自己定，记成默认决定。最后整理成一份决定汇总。",
+          "description": "需求开始时逐轮追问会改变用户可见结果的决定，比如交互、文案、默认值、入口、数据会不会丢。每个问题给出选项、后果和推荐答案；实现细节由 Agent 自己定，记成默认决定。最后写好术语，整理成一份决定汇总交给 core-spec；不涉及高风险领域的小需求可以走快速档，确认后在同一会话里直接实现。",
           "you": "回答问题，确认一次决定汇总",
           "example": "/dev-skills:core-grill 需求是 <链接或原文>，需求文档放 <需求目录>/"
         },
@@ -306,7 +323,7 @@
           "group": "flow",
           "step": "B 定义",
           "title": "写下决定和验收标准",
-          "description": "把决定汇总收敛成 spec.md（决定与约束）和 verify.md（验收要求），请另一家模型逐条查漏。确认后两份文件冻结，提交到需求分支，开 Draft PR。也可以只产出 spec。",
+          "description": "把讨论和决定汇总收敛成 spec.md（决定与约束）和 verify.md（自动交付用的验收要求，写明验证档位：轻档或完整档），请另一家模型逐条查漏。确认后两份文件冻结，提交到需求分支，开 Draft PR。也可以只产出 spec。",
           "you": "确认一次 spec 和 verify",
           "example": "/dev-skills:core-spec 依据决定汇总写 spec.md 和 verify.md"
         },
@@ -320,18 +337,18 @@
           "example": "/dev-skills:deliver 接手 <Draft PR 链接>"
         },
         {
+          "name": "cross-review",
+          "group": "standalone",
+          "title": "两家模型交叉评审",
+          "description": "交叉评审一个已有的 PR、分支或提交区间：新开的子 Agent 和另一家模型各自独立评审，再互相质证对方的问题，最后由主 Agent 裁定成一份问题台账；要求修复时，按问题逐个 commit 修掉已确认的问题。",
+          "example": "/dev-skills:cross-review 交叉 review 这个 PR：<链接>"
+        },
+        {
           "name": "review-rules",
           "group": "support",
           "title": "让评审有依据",
           "description": "评审代码与设计、复核评审意见、判断修复方案时用的五条准则：正确完整、最小必要改动、复杂度与收益相称、足够的扩展性、责任边界清楚。",
           "example": "/dev-skills:review-rules 复核这条评审意见，说明依据和最小修复"
-        },
-        {
-          "name": "mr-for-human",
-          "group": "support",
-          "title": "读懂 AI 写的代码",
-          "description": "把 PR 整理成给人看的阅读指南：先给核心结论和需要判断的事，再讲设计、用伪代码写出的执行逻辑和运行约束，最后给出代码定位。",
-          "example": "/dev-skills:mr-for-human 带我读懂这个 PR：<链接>"
         },
         {
           "name": "explain-as-fool",
@@ -341,32 +358,18 @@
           "example": "/dev-skills:explain-as-fool 解释一下什么是线程池"
         },
         {
-          "name": "design-for-review",
-          "group": "standalone",
-          "title": "让方案可独立阅读",
-          "description": "把需求和设计材料整理成可独立阅读的技术评审文档，讲清问题、整体设计、改动范围和需要拍板的取舍。",
-          "example": "/dev-skills:design-for-review 根据已确认的设计，整理一份评审文档"
-        },
-        {
-          "name": "plan-for-agents",
-          "group": "standalone",
-          "title": "把决定变成计划",
-          "description": "创建、修订或检查供 Agent 执行的完整计划，从需求和已确认的决定落到步骤、产物和验收证据。",
-          "example": "/dev-skills:plan-for-agents 根据已确认的 spec，写一份可独立执行的 plan"
-        },
-        {
           "name": "agent-prompt-rules",
           "group": "standalone",
           "title": "写给 Agent 的规则",
-          "description": "写和审查给 Agent 的 prompt、多 Agent pipeline 与 SKILL.md 时用的规则，每条都链接到 Anthropic、OpenAI 的原文。",
+          "description": "写、改和审查给 Agent 的 prompt、多 Agent pipeline、SKILL.md，以及 AGENTS.md、CLAUDE.md 这类指令文件时用的规则和改动流程，每条规则都链接到 Anthropic、OpenAI 的原文。",
           "example": "/dev-skills:agent-prompt-rules 按规则审查这份 SKILL.md"
         },
         {
-          "name": "recon-to-contract",
+          "name": "tech-diagram",
           "group": "standalone",
-          "title": "把调研收敛成契约",
-          "description": "把两个以上外部参照物的对标调研，收敛成一份有证据、有决定、有验收标准的可执行契约。",
-          "example": "/dev-skills:recon-to-contract 对比这三个开源实现，产出迁移契约"
+          "title": "画手绘风格的技术图",
+          "description": "先规划一份文档需要哪些图，再按给定的材料画手绘风格的技术图：带信任分区的架构图、请求与数据流程图、时序图、生命周期图。产出可编辑的 HTML 源文件和经脚本检查布局的 PNG，并与正文逐项对照。",
+          "example": "/dev-skills:tech-diagram 给这份设计文档画一张架构图：<文档路径>"
         }
       ]
     }

@@ -1,7 +1,7 @@
 // Messages come from data-* attributes so each language page carries its own text.
 document.querySelectorAll("[data-copy]").forEach((button) => {
   button.addEventListener("click", async () => {
-    const status = document.getElementById("copy-status");
+    const status = button.closest("[data-platforms]").querySelector("[data-copy-status]");
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
       status.textContent = button.dataset.copied;

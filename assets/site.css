@@ -4,7 +4,7 @@
   font-family: "Roam WenKai";
   font-weight: 400;
   font-display: swap;
-  src: url("./fonts/wenkai.woff2?v=260bbb1466db") format("woff2");
+  src: url("./fonts/wenkai.woff2?v=ad210456b7f7") format("woff2");
 }
 @font-face {
   font-family: "Roam Mono";
@@ -116,6 +116,7 @@ p + p {
 .brand > span {
   font: 500 23px/1.45 "Roam WenKai", var(--serif);
   letter-spacing: 0.3px;
+  white-space: nowrap;
 }
 .brand small {
   display: block;
@@ -128,6 +129,7 @@ p + p {
   align-items: center;
   gap: 32px;
   font-size: 13px;
+  white-space: nowrap;
 }
 .nav a {
   padding: 10px 0;
@@ -423,6 +425,15 @@ p + p {
   display: block;
   font-size: 12px;
   color: #d8b8a5;
+}
+/* The about page repeats the footer's platform list on the light background. */
+.actions .copy-button {
+  font-size: 14px;
+  border-bottom-color: var(--line);
+}
+.detail-body .copy-status {
+  margin-top: 10px;
+  color: var(--orange);
 }
 .footer-meta {
   border-top: 1px solid #3c3e36;
@@ -1075,6 +1086,7 @@ html[lang="en"] {
   align-items: center;
   gap: 6px;
   color: var(--muted);
+  white-space: nowrap;
 }
 .lang-switch [aria-current] {
   color: var(--ink);
@@ -1096,5 +1108,17 @@ html[lang="en"] {
   .lang-switch [aria-current],
   .lang-sep {
     display: none;
+  }
+}
+/* Keep the brand, navigation and language switch on one line on narrow phones. */
+@media (max-width: 400px) {
+  .brand > span {
+    font-size: 17px;
+  }
+  .brand small {
+    letter-spacing: 0;
+  }
+  .nav {
+    gap: 14px;
   }
 }
