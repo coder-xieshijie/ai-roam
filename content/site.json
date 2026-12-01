@@ -1,9 +1,12 @@
 {
-  "name": "自用网站",
-  "tagline": "帮技术人把 AI 变成工作能力、判断力和职业杠杆。",
-  "description": "这里记录我做的 Agent 工具、开发实践，以及对工作与成长的思考。",
-  "github": "https://github.com/coder-xieshijie",
-  "wechat": "AI游民谢世杰",
+  "name": "谢世杰｜AI游民",
+  "description": "谢世杰，MiniMax Code 高级研发工程师。我开发 MCode，也用 MCode 做点新鲜玩意：视频、游戏。",
+  "platforms": {
+    "github": "https://github.com/coder-xieshijie",
+    "x": "https://x.com/world_0618",
+    "wechat": "AI游民谢世杰",
+    "xiaohongshu": "https://www.xiaohongshu.com/user/profile/63d71be8000000002702a4fc"
+  },
   "avatar": "https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/site/xieshijie-avatar.jpg",
   "filing": {
     "domain": "xieshijie.cn",
@@ -28,13 +31,30 @@
         "关于"
       ]
     ],
-    "homeLabel": "自用网站首页",
+    "homeLabel": "谢世杰｜AI游民首页",
     "brandSub": "SHIJIE / KEEP ROAMING",
     "languageLabel": "语言",
     "github": "GitHub",
     "footerTitle": "继续探索。",
     "footerText": "探索 AI，也探索工作与成长的新可能。",
-    "wechatLabel": "公众号",
+    "platforms": [
+      [
+        "github",
+        "GitHub"
+      ],
+      [
+        "x",
+        "X"
+      ],
+      [
+        "wechat",
+        "公众号"
+      ],
+      [
+        "xiaohongshu",
+        "小红书"
+      ]
+    ],
     "copied": "已复制公众号名称，可在微信中搜索。",
     "copyFallback": "请在微信中搜索：{name}",
     "copyright": "© 2026 谢世杰 · AI ROAM",
@@ -45,14 +65,14 @@
   "home": {
     "hero": {
       "eyebrow": "A PERSONAL JOURNAL OF MAKING & LEARNING",
-      "titleHtml": "带着好奇心，<br>把想法<span>做出来。</span>",
-      "descriptionHtml": "帮技术人把 AI 变成工作能力、判断力和职业杠杆。<br>这里是我的作品、实践，以及一路探索的记录。",
+      "titleHtml": "我开发 MCode，<br>也用 MCode <span>做点新鲜玩意。</span>",
+      "descriptionHtml": "视频和游戏还在做，做好了放上来。<br>现在这里有我开源的 Skills 和写过的文章。",
       "primary": "开始探索",
       "secondary": "先读一篇文章",
       "secondaryPath": "writing/",
       "avatarAlt": "谢世杰",
       "greeting": "你好，我是谢世杰。",
-      "role": "Agent 研发，目前参与 MiniMax Code Agent 的研发，也是一名持续记录的 AI 探索者。",
+      "role": "MiniMax Code 高级研发工程师。",
       "aboutLink": "关于我",
       "bottom": "一些作品，一些笔记，还有尚未写完的想法。",
       "scrollLabel": "向下探索"
@@ -108,7 +128,7 @@
           "time": "2025 — 2026"
         },
         {
-          "title": "Agent",
+          "title": "MiniMax Code",
           "org": "MiniMax",
           "time": "2026 — 现在"
         }
@@ -132,8 +152,7 @@
     "closing": {
       "eyebrow": "THERE IS ALWAYS ANOTHER PAGE",
       "titleHtml": "保持好奇，<br><em>下一段旅程再见。</em>",
-      "text": "探索 AI，也探索工作与成长的新可能。",
-      "github": "在 GitHub 相遇"
+      "text": "探索 AI，也探索工作与成长的新可能。"
     },
     "replay": "回到起点"
   },
@@ -207,10 +226,10 @@
     },
     "about": {
       "title": "关于我",
-      "description": "我叫谢世杰，关注 AI Agent、开发者工具，以及技术人的工作与成长。",
+      "description": "我叫谢世杰，MiniMax Code 高级研发工程师。我开发 MCode，也用 MCode 做点新鲜玩意：视频、游戏。",
       "eyebrow": "ABOUT / 谢世杰",
       "h1Html": "探索 AI，也探索<br>工作与成长的新可能。",
-      "lead": "我叫谢世杰。做开发者工具，也写下实践中的方法与判断。这里是我的个人主页，记录公开作品与个人观点。",
+      "lead": "我叫谢世杰，MiniMax Code 高级研发工程师。我开发 MCode，也用 MCode 做点新鲜玩意：视频、游戏。这里放我公开的作品和文章。",
       "avatarAlt": "谢世杰",
       "careTitle": "始终关心的事",
       "careParagraphs": [
@@ -222,7 +241,7 @@
         {
           "time": "2026 — 现在",
           "org": "MiniMax",
-          "text": "MiniMax Agent 研发。"
+          "text": "MiniMax Code 高级研发工程师。"
         },
         {
           "time": "2025 — 2026",
@@ -266,9 +285,7 @@
         }
       ],
       "contactTitle": "找到我",
-      "contactHtml": "开源项目与代码放在 GitHub。文章和实践也会在公众号「{wechat}」分享；你可以通过页脚复制名称，在微信中搜索。",
-      "githubLink": "GitHub 主页",
-      "writingLink": "读我的文章"
+      "contactHtml": "代码放在 GitHub，英文内容发在 X，中文内容发在公众号和小红书。公众号名称可以点下面的按钮复制，再到微信里搜索。"
     }
   },
   "projects": [

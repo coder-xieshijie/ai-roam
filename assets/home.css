@@ -1,6 +1,6 @@
 /* Self-hosted open-source subsets; regenerate with scripts/subset-fonts.py when homepage copy changes. */
-@font-face{font-family:'Roam WenKai';font-weight:400;font-style:normal;font-display:swap;src:url('./fonts/wenkai.woff2?v=eaf2b9b26b7d') format('woff2')}
-@font-face{font-family:'Roam Plex';font-weight:400;font-style:normal;font-display:swap;src:url('./fonts/plex-sans-sc.woff2?v=cda068f77160') format('woff2')}
+@font-face{font-family:'Roam WenKai';font-weight:400;font-style:normal;font-display:swap;src:url('./fonts/wenkai.woff2?v=28699045090a') format('woff2')}
+@font-face{font-family:'Roam Plex';font-weight:400;font-style:normal;font-display:swap;src:url('./fonts/plex-sans-sc.woff2?v=350922c374a5') format('woff2')}
 @font-face{font-family:'Roam Mono';font-weight:400;font-style:normal;font-display:swap;src:url('./fonts/plex-mono.woff2?v=d56313534c31') format('woff2')}
 .home{--d-paper:#f4f0e6;--d-ink:#3c3e34;--d-muted:#67695c;--d-line:#d8d2c3;--d-accent:#b75b42;--d-sans:'Roam Plex','PingFang SC','Microsoft YaHei',sans-serif;--d-title:'Roam WenKai','Songti SC',serif;--d-mono:'Roam Mono',ui-monospace,SFMono-Regular,Consolas,monospace;margin:0;background:var(--d-paper);color:var(--d-ink);font:15px/1.85 var(--d-sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 .home *{box-sizing:border-box}
@@ -18,9 +18,9 @@
 .d-header{height:110px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:48px;border-bottom:1px solid var(--d-ink)}
 .d-brand{display:flex;align-items:center;gap:12px;width:fit-content}
 .d-brand img{width:40px;height:40px;border-radius:12px}
-.d-brand>span{font-size:21px;line-height:1.45;font-weight:600;letter-spacing:.3px}
+.d-brand>span{font-size:21px;line-height:1.45;font-weight:600;letter-spacing:.3px;white-space:nowrap}
 .d-brand small{display:block;font:9px/1.8 var(--d-mono);letter-spacing:1px;color:var(--d-muted)}
-.d-header nav{display:flex;gap:32px;font-size:13px}
+.d-header nav{display:flex;gap:32px;font-size:13px;white-space:nowrap}
 .d-header nav a:hover{color:var(--d-accent)}
 .d-github{display:flex;align-items:center;gap:10px;font-size:13px;border-left:1px solid var(--d-line);padding-left:30px}
 .d-eyebrow{font:10px/1.8 var(--d-mono);letter-spacing:1.4px;color:var(--d-muted)}
@@ -33,7 +33,7 @@
 .d-button{display:inline-flex;align-items:center;justify-content:space-between;gap:25px;background:var(--d-ink);color:var(--d-paper)!important;padding:13px 20px;font-size:13px;border:1px solid transparent;transition:background .18s}
 .d-button:hover{background:var(--d-accent)}
 .d-copy{display:inline-flex;align-items:center;gap:10px;border:0;background:none;padding:8px 0;cursor:pointer;font-size:12px!important}
-#copy-status{display:block;min-height:25px;margin-top:12px;font-size:12px;color:var(--d-accent)}
+.d-copy-status{display:block;min-height:25px;margin-top:12px;font-size:12px;color:var(--d-accent)}
 .d-journey{position:relative;padding-top:100px}
 .t-intro{position:relative;z-index:1;margin-bottom:125px}
 .t-trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
@@ -201,9 +201,9 @@
 .d-replay{width:36px;height:36px;padding:9px;bottom:84px}}
 @media(max-width:520px){.d-wrap,.home .d-wrap{width:calc(100% - 44px)}
 .d-header,.home .d-header{gap:12px}
-.d-header nav{gap:17px}
-.d-brand>span{font-size:18px}
-.d-brand small{font-size:6px;letter-spacing:.5px}
+.d-header nav{gap:14px}
+.d-brand>span,.home .d-brand>span{font-size:17px}
+.d-brand small,.home .d-brand small{font-size:7px;letter-spacing:0}
 .d-actions{gap:23px;margin-top:26px}
 .d-button{font-size:12px;padding:12px 15px;gap:19px}
 .d-link{font-size:12px;gap:12px}
@@ -264,6 +264,7 @@
 .h-closing>p:not([class]){font-size:12px}
 .h-closing .d-actions{gap:18px}
 .h-closing .d-copy{font-size:11px!important}}
+@media(max-width:359px){.d-brand img{display:none}}
 @media(prefers-reduced-motion:reduce){.home *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .home{font-synthesis:none;font-optical-sizing:auto}
 .home .t-copy>.d-eyebrow,.home .d-article-meta time{font-family:var(--d-mono)}
@@ -294,7 +295,7 @@
 /* Language switch: 中文 / EN beside GitHub; on phones only the other language stays visible. */
 .d-header-end{display:flex;align-items:center;gap:28px}
 .home .d-header-end{grid-column:3;grid-row:1;justify-self:end}
-.d-header .lang-switch{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--d-muted)}
+.d-header .lang-switch{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--d-muted);white-space:nowrap}
 .d-header .lang-switch [aria-current]{color:var(--d-ink)}
 .d-header .lang-switch a:hover{color:var(--d-accent)}
 @media(max-width:800px){.d-header>nav{margin-left:auto}.d-header .lang-switch{font-size:12px}.d-header .lang-switch [aria-current],.d-header .lang-sep{display:none}}

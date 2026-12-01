@@ -115,6 +115,21 @@ const source = (L, p) =>
   `<p class="source-line">${esc(L.ui.reviewedOn)} <time datetime="${p.updated}">${p.updated}</time> · <a href="${projectDocs(p)}">${esc(L.ui.viewRevision)} ${p.revision.slice(0, 7)}</a></p>`;
 const paragraphs = (list, html = false) => list.map((p) => `<p>${html ? p : esc(p)}</p>`).join("");
 
+// Platform entries: one list per language (ui.platforms, in display order), the same
+// in the footer and on the about page. WeChat has no web page, so it copies the account name.
+function platforms(L, cls) {
+  const p = site.platforms;
+  const items = L.ui.platforms.map(([id, label]) =>
+    id === "wechat"
+      ? `<button class="copy-button" type="button" data-copy="${esc(p.wechat)}" data-copied="${esc(L.ui.copied)}" data-copy-fallback="${esc(L.ui.copyFallback)}">${esc(label)} · ${esc(p.wechat)} <span aria-hidden="true">⧉</span></button>`
+      : link(p[id], esc(label)),
+  );
+  const status = L.ui.platforms.some(([id]) => id === "wechat")
+    ? `<span class="copy-status" data-copy-status role="status" aria-live="polite"></span>`
+    : "";
+  return `<div data-platforms><div class="${cls}">${items.join("")}</div>${status}</div>`;
+}
+
 function footer(L, base, home) {
   const f = site.filing;
   const filings = [
@@ -123,11 +138,7 @@ function footer(L, base, home) {
       ? `<a class="police-filing" href="${esc(f.policeUrl)}"><img src="${base}assets/police-filing.png" width="18" height="20" alt="">${esc(f.police)}</a>`
       : "",
   ].join("");
-  const more = L.ui.wechatLabel
-    ? `<button class="copy-button" type="button" data-copy="${esc(site.wechat)}" data-copied="${esc(L.ui.copied)}" data-copy-fallback="${esc(L.ui.copyFallback)}">${esc(L.ui.wechatLabel)} · ${esc(site.wechat)} <span aria-hidden="true">⧉</span></button>`
-    : link(L.x.url, esc(L.ui.x));
-  const status = L.ui.wechatLabel ? `<span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>` : "";
-  return `<footer class="site-footer"><div class="wrap"><div class="footer-main"><div><h2>${esc(L.ui.footerTitle)}</h2><p>${esc(L.ui.footerText)}</p></div><div><div class="footer-links">${link(site.github, esc(L.ui.github))}${more}</div>${status}</div></div><div class="footer-meta"><span>${esc(L.ui.copyright)}</span><span class="filing">${filings}</span><a href="${home}about/">${esc(L.ui.aboutMe)}</a></div></div></footer>`;
+  return `<footer class="site-footer"><div class="wrap"><div class="footer-main"><div><h2>${esc(L.ui.footerTitle)}</h2><p>${esc(L.ui.footerText)}</p></div>${platforms(L, "footer-links")}</div><div class="footer-meta"><span>${esc(L.ui.copyright)}</span><span class="filing">${filings}</span><a href="${home}about/">${esc(L.ui.aboutMe)}</a></div></div></footer>`;
 }
 
 // base reaches the site root (assets); home reaches the current language's root (pages).
@@ -142,7 +153,7 @@ function page(L, key, title, description, active, body, options = {}) {
   const { base, home } = relative(L, path);
   const html = `<!doctype html>
 <html lang="${L.lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(title)} · ${esc(L.name)}</title><meta name="description" content="${esc(description)}"><meta property="og:type" content="${options.article ? "article" : "website"}"><meta property="og:title" content="${esc(title)} · ${esc(L.name)}"><meta property="og:description" content="${esc(description)}">${alternates(L, key)}<meta name="theme-color" content="#f4f0e6"><link rel="icon" type="image/x-icon" href="${base}assets/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="${base}assets/apple-touch-icon.png"><link rel="stylesheet" href="${base}assets/site.css?v=${styles.site}"><script src="${base}assets/site.js" defer></script></head>
-<body><a class="skip" href="#main">${esc(L.ui.skip)}</a><header class="site-header wrap"><nav class="nav" aria-label="${esc(L.ui.navLabel)}">${L.ui.nav.map(([url, label]) => `<a href="${home}${url}"${active === url ? ' aria-current="page"' : ""}>${esc(label)}</a>`).join("")}</nav><a class="brand" href="${home}" aria-label="${esc(L.ui.homeLabel)}"><img src="${base}assets/brand-robot.png" width="36" height="36" alt=""><span>${esc(L.name)}<small>${esc(L.ui.brandSub)}</small></span></a><div class="header-end">${languageSwitch(L, key, base)}<a class="nav-github" href="${site.github}">${esc(L.ui.github)} ↗</a></div></header><main id="main" class="wrap">${body(home, base)}</main>${footer(L, base, home)}</body></html>\n`;
+<body><a class="skip" href="#main">${esc(L.ui.skip)}</a><header class="site-header wrap"><nav class="nav" aria-label="${esc(L.ui.navLabel)}">${L.ui.nav.map(([url, label]) => `<a href="${home}${url}"${active === url ? ' aria-current="page"' : ""}>${esc(label)}</a>`).join("")}</nav><a class="brand" href="${home}" aria-label="${esc(L.ui.homeLabel)}"><img src="${base}assets/brand-robot.png" width="36" height="36" alt=""><span>${esc(L.name)}<small>${esc(L.ui.brandSub)}</small></span></a><div class="header-end">${languageSwitch(L, key, base)}<a class="nav-github" href="${site.platforms.github}">${esc(L.ui.github)} ↗</a></div></header><main id="main" class="wrap">${body(home, base)}</main>${footer(L, base, home)}</body></html>\n`;
   pages.push({ path, html });
 }
 
@@ -162,8 +173,7 @@ async function build(L) {
       fonts,
       base: rootBase,
       home: rootHome,
-      github: site.github,
-      wechat: site.wechat,
+      platforms: site.platforms,
       avatar: site.avatar,
       filing: site.filing,
       head: alternates(L, "home"),
@@ -264,7 +274,7 @@ async function build(L) {
     ab.description,
     "about/",
     (h) =>
-      `<section class="page-intro about-lead"><div><p class="eyebrow">${esc(ab.eyebrow)}</p><h1>${ab.h1Html}</h1><p class="lead">${esc(ab.lead)}</p></div><img src="${esc(site.avatar)}?imageMogr2/thumbnail/480x/format/webp" width="240" height="240" alt="${esc(ab.avatarAlt)}"></section><section class="detail-grid"><h2>${esc(ab.careTitle)}</h2><div class="detail-body">${paragraphs(ab.careParagraphs)}</div></section><section class="detail-grid"><h2>${esc(ab.pathTitle)}</h2><div class="detail-body"><ol class="timeline">${ab.timeline.map((x) => `<li><time>${esc(x.time)}</time><div><h3>${esc(x.org)}</h3><p>${esc(x.text)}</p></div></li>`).join("")}</ol></div></section><section class="detail-grid"><h2>${esc(ab.topicsTitle)}</h2><div class="detail-body capabilities">${ab.topics.map((x) => `<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>`).join("")}</div></section><section class="detail-grid"><h2>${esc(ab.contactTitle)}</h2><div class="detail-body"><p>${fill(ab.contactHtml, { wechat: esc(site.wechat) })}</p><div class="actions">${link(site.github, esc(ab.githubLink), "button")}${ab.xLink ? link(L.x.url, esc(ab.xLink)) : ""}${link(h + "writing/", esc(ab.writingLink))}</div></div></section>`,
+      `<section class="page-intro about-lead"><div><p class="eyebrow">${esc(ab.eyebrow)}</p><h1>${ab.h1Html}</h1><p class="lead">${esc(ab.lead)}</p></div><img src="${esc(site.avatar)}?imageMogr2/thumbnail/480x/format/webp" width="240" height="240" alt="${esc(ab.avatarAlt)}"></section><section class="detail-grid"><h2>${esc(ab.careTitle)}</h2><div class="detail-body">${paragraphs(ab.careParagraphs)}</div></section><section class="detail-grid"><h2>${esc(ab.pathTitle)}</h2><div class="detail-body"><ol class="timeline">${ab.timeline.map((x) => `<li><time>${esc(x.time)}</time><div><h3>${esc(x.org)}</h3><p>${esc(x.text)}</p></div></li>`).join("")}</ol></div></section><section class="detail-grid"><h2>${esc(ab.topicsTitle)}</h2><div class="detail-body capabilities">${ab.topics.map((x) => `<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>`).join("")}</div></section><section class="detail-grid"><h2>${esc(ab.contactTitle)}</h2><div class="detail-body"><p>${ab.contactHtml}</p>${platforms(L, "actions")}</div></section>`,
   );
 }
 

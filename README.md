@@ -23,7 +23,7 @@ python3 -m http.server 4173 --directory dist
 
 | 位置 | 用途 |
 | --- | --- |
-| `content/site.json` | 站点信息、头像、项目、文章元数据、首页精选、开源贡献、备案信息，以及中文页面文案（`ui`、`home`、`pages`） |
+| `content/site.json` | 站点信息、平台入口、头像、项目、文章元数据、首页精选、开源贡献、备案信息，以及中文页面文案（`ui`、`home`、`pages`） |
 | `content/site.en.json` / `content/en/*.md` | 英文版文案、英文项目介绍与文章元数据；英文文章正文 |
 | `content/*.md` / `content/legacy/*.html` | 文章正文：新文章用 Markdown，早期笔记为清理后的静态 HTML |
 | `scripts/build.mjs` | 内页模板（作品、文章、关于）、语言与 hreflang、静态生成 |
@@ -37,18 +37,18 @@ python3 -m http.server 4173 --directory dist
 
 页面结构：首页、作品列表、dev-skills 项目详情、文章列表与文章正文、关于我，中英文各一套（见“多语言”）。页头导航在所有页面一致：作品 → `projects/`，文章 → `writing/`，关于 → `about/`，路径相对当前语言的根目录。
 
-首页依次是：开场与作者介绍；第一章 dev-skills（从需求到可合入 PR 的流程）；第二章文章精选；第三章关于我；之后是开源贡献、最近的记录和结尾。桌面宽度下各章图文左右交替：偶数章加 `t-reverse`，探索线按章节顺序左右摆动，增删章节时保持交替。
+首页依次是：开场与作者介绍；第一章 dev-skills（从需求到可合入 PR 的流程）；第二章文章精选；第三章关于我；之后是开源贡献、最近的记录和结尾（平台入口）。桌面宽度下各章图文左右交替：偶数章加 `t-reverse`，探索线按章节顺序左右摆动，增删章节时保持交替。
 
 ## 多语言
 
 中文是主站，放在根路径 `/`；英文版放在 `/en/`，结构相同：`en/`、`en/projects/`、`en/projects/<slug>/`、`en/writing/`、`en/writing/<slug>/`、`en/about/`。不按浏览器语言自动跳转。GitHub Pages 的 `/ai-roam/` 挂载路径下同样成立，因为页面之间只用相对链接。
 
 - **文案**：模板不写死任何一种语言的文字。中文文案在 `site.json` 的 `ui`（页头页脚与通用提示）、`home`（首页）、`pages`（各内页）中，英文在 `site.en.json` 的同名键下。以 `Html` 结尾的键是可信 HTML，其余都会转义；`{count}`、`{title}` 这类占位符在构建时填入。
-- **共用数据**：仓库地址、`revision`、`updated`、备案、头像只在 `site.json` 写一次。`site.en.json` 的 `projects` 按 slug、Skill 按 name、`contributions` 按 number 覆盖文字字段，其余继承中文条目；dev-skills 的 Skill 清单必须与中文一一对应，不一致时构建报错。改项目介绍时两种语言一起更新。
+- **共用数据**：仓库地址、`revision`、`updated`、备案、头像和平台入口只在 `site.json` 写一次。`site.en.json` 的 `projects` 按 slug、Skill 按 name、`contributions` 按 number 覆盖文字字段，其余继承中文条目；dev-skills 的 Skill 清单必须与中文一一对应，不一致时构建报错。改项目介绍时两种语言一起更新。
 - **新增英文文章**：正文放 `content/en/<slug>.md`（写法同中文 Markdown 文章，不写一级标题，图片用 COS 原图地址），在 `site.en.json` 的 `articles` 中按发表日期倒序填写 slug、标题、摘要、发表日期、`updated`、主题、阅读时间和 `zh`。`zh` 填对应中文文章的 slug，没有中文版就填 `null`。英文列表只显示 `site.en.json` 里的文章；中文旧文不进入英文站。首页“精选”由 `featuredArticles` 指定。
 - **语言切换**：页头右侧的 `中文 / EN` 指向另一种语言的同一页；文章没有对应版本时，指向另一种语言的文章列表。手机宽度下只显示另一种语言。文章互有译本时，文章信息栏也会链接到另一版。
 - **hreflang 与 canonical**：每页写 `canonical`，地址用 `https://xieshijie.cn/` 加页面路径（域名取自 `filing.domain`）。有对应页的页面写 `zh-CN`、`en` 两条 alternate，`x-default` 指向中文；只有一种语言的页面（中文旧文、尚无中文版的英文文章）只写自己那条，`x-default` 也指向自己。
-- **英文页的中文**：备案号、公众号名「AI游民谢世杰」和指向中文页的链接文字可以出现在英文页上；其余中文会被 `npm run check` 当作漏翻报错。英文页页脚同样显示两个备案号。
+- **英文页的中文**：备案号和指向中文页的链接文字可以出现在英文页上；其余中文会被 `npm run check` 当作漏翻报错。英文页页脚同样显示两个备案号。
 - **检查**：`npm run check` 另外核对每页的 `<html lang>`、canonical、hreflang 是否指向已构建的页面并且互相对应、语言切换是否只有一个且指向正确的页面，以及英文列表是否只列出有英文版的文章。
 
 ## 内容维护
@@ -85,4 +85,6 @@ python3 -m http.server 4173 --directory dist
 
 ## 备案与联系
 
-正式备案名称「自用网站」在 `site.json` 的 `name` 中维护，同步到全站导航、首页标题和分享标题；个人简介与作者署名仍使用谢世杰。`filing` 填写 `xieshijie.cn`、`鲁ICP备2026052690号-1` 与 `京公网安备11010502063318号`，页脚分别链接工信部和公安备案查询入口。公安备案图标 `assets/police-filing.png` 取自[全国互联网安全管理服务平台页脚使用的官方资源](https://beian.mps.gov.cn/img/logo01.dd7ff50e.png)。公众号名称「AI游民谢世杰」仍在 `site.json` 中维护，全站同步。
+站名在 `name` 中维护：中文站「谢世杰｜AI游民」，英文站 `ShiJie Xie`，用于页头、首页标题和分享标题；文章署名是谢世杰（英文站 ShiJie Xie）。备案登记的网站名称是「自用网站」。`filing` 填写 `xieshijie.cn`、`鲁ICP备2026052690号-1` 与 `京公网安备11010502063318号`，页脚分别链接工信部和公安备案查询入口。公安备案图标 `assets/police-filing.png` 取自[全国互联网安全管理服务平台页脚使用的官方资源](https://beian.mps.gov.cn/img/logo01.dd7ff50e.png)。
+
+平台入口集中在 `site.json` 的 `platforms`：GitHub、X、小红书填主页地址；公众号没有网页地址，填名称「AI游民谢世杰」，页面上是复制名称的按钮。各语言 `ui.platforms` 决定列哪几个、顺序和显示名，内页页脚、首页结尾和关于页「找到我」都用这一组。中文站四个都列；英文站只列 GitHub 和 X，因为公众号和小红书只发中文内容。
