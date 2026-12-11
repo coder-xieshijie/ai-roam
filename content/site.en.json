@@ -1,6 +1,6 @@
 {
   "name": "ShiJie Xie",
-  "description": "ShiJie Xie, senior engineer on MiniMax Code. I build MCode and use it to make new stuff: videos and games.",
+  "description": "ShiJie Xie - Engineer on MiniMax Code (MiniMax), building the agent harness & Bunny. Creator & artist exploring where code meets visuals, film, and play.",
   "ui": {
     "skip": "Skip to content",
     "navLabel": "Main navigation",
@@ -41,15 +41,15 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "NOTES FROM SHIPPING WITH CODING AGENTS",
-      "titleHtml": "I build MCode,<br>and use it <span>to make new stuff.</span>",
-      "descriptionHtml": "Videos and games are still in the works; they'll go up here once they're done.<br>For now, you'll find my open-source Skills and my writing.",
+      "eyebrow": "ENGINEER / CREATOR & ARTIST",
+      "titleHtml": "Building the agent harness &amp; Bunny,<br>where code meets <span>visuals, film, and play.</span>",
+      "descriptionHtml": "Engineer on MiniMax Code (MiniMax).<br>Open-source Skills, agent harness writing, and creative experiments.",
       "primary": "Start exploring",
       "secondary": "Read the article",
-      "secondaryPath": "writing/stop-babysitting-coding-agents/",
+      "secondaryPath": "writing/bunny-attention-scaling/",
       "avatarAlt": "ShiJie Xie",
       "greeting": "Hi, I'm ShiJie Xie.",
-      "role": "Senior engineer on MiniMax Code.",
+      "role": "Engineer on MiniMax Code (MiniMax).",
       "aboutLink": "About me",
       "bottom": "Some tools, some notes, and a few ideas still in progress.",
       "scrollLabel": "Scroll down"
@@ -206,10 +206,10 @@
     },
     "about": {
       "title": "About",
-      "description": "I'm ShiJie Xie, a senior engineer on MiniMax Code. I build MCode and use it to make new stuff: videos and games.",
+      "description": "Engineer on MiniMax Code (MiniMax), building the agent harness & Bunny. Creator & artist exploring where code meets visuals, film, and play.",
       "eyebrow": "ABOUT / SHIJIE XIE",
       "h1Html": "Exploring AI, and new<br>ways to work and grow.",
-      "lead": "I'm ShiJie Xie, a senior engineer on MiniMax Code. I build MCode and use it to make new stuff: videos and games. This site keeps my public work and my writing.",
+      "lead": "I'm ShiJie Xie, an engineer on MiniMax Code (MiniMax), building the agent harness & Bunny, and a creator & artist exploring where code meets visuals, film, and play. This site keeps my public work and my writing.",
       "avatarAlt": "ShiJie Xie",
       "careTitle": "What I keep coming back to",
       "careParagraphs": [
@@ -221,7 +221,7 @@
         {
           "time": "2026 — now",
           "org": "MiniMax",
-          "text": "Senior engineer on MiniMax Code."
+          "text": "Engineer on MiniMax Code, building the agent harness & Bunny."
         },
         {
           "time": "2025 — 2026",
@@ -274,7 +274,7 @@
       "type": "REQUIREMENT TO PR",
       "summary": "From requirement to a verified, mergeable PR: a set of Skills for coding agents.",
       "detail": "First, give the repository a verification environment the agent can start, operate and observe on its own. After that, one agent takes each requirement from start to finish and proves the result in the running app, and a model from another family verifies it independently. You step in at three points: confirm the decisions, confirm the acceptance criteria, and read the decision list before you merge.",
-      "updateNote": "dev-skills · Skill list updated for 0.22.0",
+      "updateNote": "dev-skills · Skill list updated for 0.25.0",
       "catalog": [
         {
           "name": "repo-readiness",
@@ -335,13 +335,23 @@
         {
           "name": "tech-diagram",
           "title": "Hand-drawn technical diagrams",
-          "description": "Plans the figures a document needs, then draws hand-drawn style technical diagrams from the sources it is given: architecture with trust zones, request and data flows, sequences, lifecycles. Each comes as an editable HTML source and a PNG whose layout a script checks, compared against the text it illustrates.",
+          "description": "Plans the figures a document needs, then draws rounded technical-pen hand-drawn v2 diagrams across 56 visual types (architecture, architecture delta, flows, sequences, state machines, schemas, packet layouts, Wardley maps, Sankey, axonometric views and statistical charts, plus opt-in crisp editorial rounded SVG, 9-role semantic SVG and classic serif sketchbook modes) from the sources it is given, as an editable HTML source and a layout-checked PNG.",
           "example": "/dev-skills:tech-diagram Draw an architecture diagram for this design doc: <path>"
         }
       ]
     }
   ],
   "articles": [
+    {
+      "slug": "bunny-attention-scaling",
+      "title": "MiniMax Bunny: Scaling Intelligent Leverage Under Human Attention Constraints",
+      "summary": "Frontier models keep improving under Scaling Laws, yet single-core human attention does not. How we manage human attention like VRAM, the 90/10 model-pairing economics across 111 tasks, and the four architectural cuts behind Bunny.",
+      "published": "2026-12-10",
+      "updated": "2026-12-10",
+      "topic": "Agent workflow",
+      "reading": "14 min",
+      "zh": null
+    },
     {
       "slug": "stop-babysitting-coding-agents",
       "title": "I stopped babysitting my coding agents. Here's the workflow.",
@@ -354,6 +364,7 @@
     }
   ],
   "featuredArticles": [
+    "bunny-attention-scaling",
     "stop-babysitting-coding-agents"
   ],
   "contributions": [

@@ -296,9 +296,9 @@
       "summary": "从需求到验证过、可合入的 PR：一套给编程 Agent 用的 Skills。",
       "detail": "先给仓库搭一个 Agent 能自己启动、操作、观察的验证环境；之后每个需求由一个 Agent 从头做到尾，在运行的应用里证明结果，再由另一家模型独立验证。人只在三处介入：确认决定，确认验收标准，合入前读一遍决定清单。",
       "repo": "https://github.com/coder-xieshijie/dev-skills",
-      "revision": "7718e28373f29153853c9d57034eec502638a551",
-      "updated": "2026-12-01",
-      "updateNote": "dev-skills · Skill 清单对齐 0.22.0",
+      "revision": "aaa962ce1f4c89859f6970b23edf5bbf9c57a015",
+      "updated": "2026-12-09",
+      "updateNote": "dev-skills · Skill 清单对齐 0.25.0",
       "catalog": [
         {
           "name": "repo-readiness",
@@ -368,7 +368,7 @@
           "name": "tech-diagram",
           "group": "standalone",
           "title": "画手绘风格的技术图",
-          "description": "先规划一份文档需要哪些图，再按给定的材料画手绘风格的技术图：带信任分区的架构图、请求与数据流程图、时序图、生命周期图。产出可编辑的 HTML 源文件和经脚本检查布局的 PNG，并与正文逐项对照。",
+          "description": "先规划一份文档需要哪些图，再按给定的材料默认绘制圆角工程笔手绘 v2 技术与定量图（覆盖架构、架构变更对比、流程、时序、状态机、数据模型、协议位图、Wardley 地图、桑基、轴测爆炸图与统计图表等 56 种视觉图型，并内置圆角社论风内联 SVG、9 角色莫兰迪语义圆角 SVG 与经典衬线手绘本三种可选模式），产出可编辑的 HTML 源文件与经脚本检查布局的 PNG，并与正文逐项对照。",
           "example": "/dev-skills:tech-diagram 给这份设计文档画一张架构图：<文档路径>"
         }
       ]
