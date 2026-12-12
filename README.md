@@ -85,6 +85,6 @@ python3 -m http.server 4173 --directory dist
 
 ## 备案与联系
 
-中文站站名用备案登记的网站名称「自用网站」，在 `site.json` 的 `name` 中维护，同步到页头、首页标题和分享标题；要改站名，先变更备案。英文站站名是 `ShiJie Xie`（`site.en.json` 的 `name`）。个人简介与文章署名用谢世杰（英文站 ShiJie Xie）。`filing` 填写 `xieshijie.cn`、`鲁ICP备2026052690号-1` 与 `京公网安备11010502063318号`，页脚分别链接工信部和公安备案查询入口。公安备案图标 `assets/police-filing.png` 取自[全国互联网安全管理服务平台页脚使用的官方资源](https://beian.mps.gov.cn/img/logo01.dd7ff50e.png)。
+站名在 `site.json` 与 `site.en.json` 的 `name` 中维护：中文站「世杰的随笔」，英文站 `ShiJie Xie`，同步到页头、页面标题和分享标题；备案登记的网站名称是「自用网站」。个人简介与文章署名用谢世杰（英文站 ShiJie Xie）。`filing` 填写 `xieshijie.cn`、`鲁ICP备2026052690号-1` 与 `京公网安备11010502063318号`，页脚分别链接工信部和公安备案查询入口。公安备案图标 `assets/police-filing.png` 取自[全国互联网安全管理服务平台页脚使用的官方资源](https://beian.mps.gov.cn/img/logo01.dd7ff50e.png)。
 
 平台入口集中在 `site.json` 的 `platforms`：GitHub、X、小红书填主页地址；公众号没有网页地址，填名称「AI游民谢世杰」，页面上是复制名称的按钮。各语言 `ui.platforms` 决定列哪几个、顺序和显示名，内页页脚、首页结尾和关于页「找到我」都用这一组。中文站四个都列；英文站只列 GitHub 和 X，因为公众号和小红书只发中文内容。
