@@ -343,6 +343,16 @@
   ],
   "articles": [
     {
+      "slug": "gpt-63-astra-persistent-mode",
+      "title": "How a Single Turn Runs for 24 Hours: GPT-6.3 Astra’s Persistent Mode in Codex Source",
+      "summary": "Stretching a single agent turn up to 24 hours of continuous execution. Why GPT-6.3 Astra disables fixed max effort and retires 2,888 lines of /goal: two post-training shifts in the model, three runtime primitives in Codex, and where OS-like harnesses go next.",
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "topic": "Agent workflow",
+      "reading": "14 min",
+      "zh": "gpt-63-astra-persistent-mode"
+    },
+    {
       "slug": "bunny-attention-scaling",
       "title": "MiniMax Bunny: Scaling Intelligent Leverage Under Human Attention Constraints",
       "summary": "Frontier models keep improving under Scaling Laws, yet single-core human attention does not. How we manage human attention like VRAM, the 90/10 model-pairing economics across 111 tasks, and the four architectural cuts behind Bunny.",
@@ -365,6 +375,7 @@
   ],
   "featuredArticles": [
     "bunny-attention-scaling",
+    "gpt-63-astra-persistent-mode",
     "stop-babysitting-coding-agents"
   ],
   "contributions": [
