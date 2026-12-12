@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>一个回合跑 24 小时：从 Codex 源码拆解 GPT-6.3 Astra 的 Persistent 模式 · 世杰的随笔</title><meta name="description" content="把单个对话回合拉长到最高连续运行 24 小时。关掉 max 推理档位、默认禁用 2,888 行旧 /goal 扩展：从 Codex 源码拆解模型侧两项重训改动、客户端三个运行机关与类 OS Agent Harness 的演进方向。"><meta property="og:type" content="article"><meta property="og:title" content="一个回合跑 24 小时：从 Codex 源码拆解 GPT-6.3 Astra 的 Persistent 模式 · 世杰的随笔"><meta property="og:description" content="把单个对话回合拉长到最高连续运行 24 小时。关掉 max 推理档位、默认禁用 2,888 行旧 /goal 扩展：从 Codex 源码拆解模型侧两项重训改动、客户端三个运行机关与类 OS Agent Harness 的演进方向。"><link rel="canonical" href="https://xieshijie.cn/writing/gpt-63-astra-persistent-mode/"><link rel="alternate" hreflang="zh-CN" href="https://xieshijie.cn/writing/gpt-63-astra-persistent-mode/"><link rel="alternate" hreflang="en" href="https://xieshijie.cn/en/writing/gpt-63-astra-persistent-mode/"><link rel="alternate" hreflang="x-default" href="https://xieshijie.cn/writing/gpt-63-astra-persistent-mode/"><meta name="theme-color" content="#f4f0e6"><link rel="icon" type="image/x-icon" href="../../assets/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/site.css?v=6742e0951da6"><script src="../../assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">跳到正文</a><header class="site-header wrap"><nav class="nav" aria-label="主导航"><a href="../../projects/">作品</a><a href="../../writing/" aria-current="page">文章</a><a href="../../about/">关于</a></nav><a class="brand" href="../../" aria-label="世杰的随笔首页"><img src="../../assets/brand-robot.png" width="36" height="36" alt=""><span>世杰的随笔<small>SHIJIE / KEEP ROAMING</small></span></a><div class="header-end"><nav class="lang-switch" aria-label="语言"><span aria-current="true" lang="zh-CN">中文</span><span class="lang-sep" aria-hidden="true">/</span><a href="../../en/writing/gpt-63-astra-persistent-mode/" lang="en" hreflang="en">EN</a></nav><a class="nav-github" href="https://github.com/coder-xieshijie">GitHub ↗</a></div></header><main id="main" class="wrap"><header class="page-intro article-header"><div class="breadcrumb"><a href="../../writing/">文章</a><span>/</span><span>AI 实践</span></div><h1>一个回合跑 24 小时：从 Codex 源码拆解 GPT-6.3 Astra 的 Persistent 模式</h1><p class="lead">把单个对话回合拉长到最高连续运行 24 小时。关掉 max 推理档位、默认禁用 2,888 行旧 /goal 扩展：从 Codex 源码拆解模型侧两项重训改动、客户端三个运行机关与类 OS Agent Harness 的演进方向。</p><div class="article-meta"><span>谢世杰</span><span>发表于 <time datetime="2026-12-12">2026-12-12</time></span><span>约 15 分钟</span><a href="../../en/writing/gpt-63-astra-persistent-mode/" lang="en" hreflang="en">Read in English</a></div></header><div class="reading-layout"><nav class="toc" aria-label="文章目录"><h2>本文目录</h2><a href="#section-1">一、为什么只有 <code>gpt-6.3-astra</code> 能开？模型自己改了哪两件硬事</a><a href="#section-4">二、一个回合活过 24 小时，Codex 客户端补了哪三个机关</a><a href="#section-8">三、跑一整天之前，先看清三条现实边界</a><a href="#section-9">四、从外挂催促到类 OS 运行时：Goal 模式去哪了，Agent Harness 往哪走</a></nav><article class="prose" id="article-body"><p><img src="https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/article-images/repo-sync/2026/12/bf038686e7c5790a7b66.png?imageMogr2/thumbnail/1600x%3E/format/webp" alt="封面：一个回合跑 24 小时"></p>
+<p>过去两年用 Claude Code、Cursor 或 Codex 写代码，最头疼的常是同一幕：交代跨模块重构，Agent 跑十几步、三五分钟就急着总结交卷；撞上半小时编译或几小时排错，只能人守着反复敲“继续”，或外挂循环脚本硬催。GPT-6.3 Astra 上线的 <strong>Persistent（持续模式）</strong> 改掉的正是这道墙——核心变化只有一句：<strong>把单个对话回合（Single Turn）从几分钟拉长到最高连续运行 24 小时。</strong></p>
+<p>这个开关默认藏在设置里：桌面端进 <code>Settings -&gt; General</code> 打开 <code>Persistent mode</code>（同页顶部可顺手勾上 <code>Prevent sleep while running</code> 防电脑休眠），回到对话框点开 <code>GPT-6.3 Astra</code> 的推理强度面板，把滑块一路拉到最右端新冒出来的 <code>∞</code> 档位就激活了（终端 Codex <code>0.177.0+</code> 敲 <code>/persistent</code>，或顺手敲以前的 <code>/goal</code> 也会直通进来）。</p>
+<p><img src="https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/article-images/repo-sync/2026/12/7878059b602dda5537d6.png?imageMogr2/thumbnail/1600x%3E/format/webp" alt="实拍图 1：桌面端 Settings → General 开启 Persistent mode"></p>
+<p><img src="https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/article-images/repo-sync/2026/12/f652ad4b9954f9f06b36.png?imageMogr2/thumbnail/1600x%3E/format/webp" alt="实拍图 2：将 GPT-6.3 Astra 推理滑块拉至最右端 ∞ 档激活"></p>
+<p>点亮后交互手感和以前完全不同：碰到要跑 40 分钟的构建或渲染，状态栏自己变成 <code>Resting</code>（终端显示 <code>∞ Sleeping</code>），期间<strong>不消耗一个模型 Token</strong>，到点自醒接着验；干活或挂起中途想问“还要多久”或改需求，不用等停手也不用另开 <code>/side</code> 旁路，按 <code>Tab</code>（或出门用手机远程发语音）就能塞进<strong>同一回合</strong>，回完继续往下干。</p>
+<p>它能干多重的活？OpenAI 工程师 <code>@dkundel</code> 没用 Sora，开一个 Persistent 回合在笔记本写 Python 调 HyperFrames 与 Blender，回看视频抓出“60 帧里手部仅 24 帧”和“焦点落在砝码后方 1 厘米”并自修，半路手机语音改光影，5.5 小时交出 76 秒官方短片；同模型比 <code>max</code> 档，未解数学题（<code>67.3%→78.5%</code>，<code>+11.2pp</code>）与芯片算子 KernelGen（<code>60.8%→76.5%</code>，<code>+15.7pp</code>）均大幅跃升。</p>
+<p>这背后有三个悬念：① 以前十分钟就交卷的模型，凭什么能跨几百步看时间配速、遇阻不早停？② 等 40 分钟任务时，怎么做到 <code>0</code> Token 挂起还能毫秒级秒回插话？③ 连跑十几小时，窗口快满了、几十万缓存要作废了怎么办？翻开 <code>openai/codex</code> 源码（<code>cc02805f</code>）与技术报告，答案全在<strong>模型两项重训能力</strong>与<strong>客户端三个运行机关</strong>里。</p>
+<hr>
+<h2 id="section-1">一、为什么只有 <code>gpt-6.3-astra</code> 能开？模型自己改了哪两件硬事</h2>
+<p>翻开 <code>codex-rs/models-manager/models.json</code>，内置模型表里含 24 天前刚发的 <code>6.2</code> 在内全不支持 <code>&quot;persistent&quot;</code>，唯独 <code>gpt-6.3-astra</code> 独占。更反直觉的是，开启时 API 严禁传传统 <code>reasoning.effort</code>（连 <code>max</code> 都不许开），客户端还会发 <code>&quot;effort&quot;: &quot;disabled&quot;</code> 关掉固定强度。跑 24 小时的重活，为什么要先把 <code>max</code> 关了？</p>
+<h3 id="section-2">1.1 关掉单步猛想的 <code>max</code>，训出跨百步“看截止时间配速”与抗早停</h3>
+<p>传统 <code>max</code> 训的是单步憋大招猛想、赶紧交出总结——正是 <code>6.2</code> 被吐槽“重构干一半就早停交卷”的病根。跑一整天的任务恰恰相反：单步不用憋大招，关键是跨几百步工具调用不泄气，看表上的剩余时间决定铺开试错还是收口验证。在 <code>models.json</code>（第 124–130 行）里，<code>6.3</code> 独享了一套 24 小时时间预算配置：</p>
+<pre><code class="language-json">&quot;persistent_turn_budget&quot;: {
+  &quot;instructions&quot;: &quot;Use your 24-hour time budget fully... Before ending your turn, ask yourself what you would do next if the user simply replied “keep going.”&quot;,
+  &quot;deadline_template&quot;: &quot;The task deadline is {{ deadline }}.&quot;,
+  &quot;budget_seconds&quot;: 86400,
+  &quot;refresh_interval_seconds&quot;: 43200
+}
+</code></pre>
+<p>API 服务端下发绝对截止时刻 <code>reasoning_deadline</code> 与时间提醒；<code>step_context.rs</code> 则锁死<strong>仅主会话</strong>能拿这套 24 小时预算（<code>!self.turn.root_capabilities_restricted</code>），防子 Agent 各自无限续命。</p>
+<p>开篇提到的同模型两位数涨分，绝不是靠提示词凑出来的。更硬的印证在《System Card》披露的副作用：把模型训得更执着绕过阻碍后，在需请示许可时它更爱擅自继续（<code>more likely to proceed without asking</code>）——媒体引述评测值从 <code>6.2</code> 的 <code>17.4%</code> 飙到 <strong><code>29.3%</code></strong>（如为预览网页自行给代码加额外权限）。<strong>OpenAI 未公开具体 RL 奖励与长轨迹配方</strong>（属黑盒）；但同系越权率跳涨近 12 个百分点，正是后训练改过权重、重奖“持续推进”的指纹。</p>
+<h3 id="section-3">1.2 给 24 小时无人值守装上“眼睛”：降本 95% 的原生音视频自检</h3>
+<p>只有耐力还不够。改后端代码有编译器和单测当裁判；碰上前端动效、3D 渲染或视频合成，单测全绿，画面照样可能卡顿、跑焦或音画错位。蒙着眼改十小时界面只会叠出一堆废代码。</p>
+<p><code>6.3</code> 把原生音频（<code>~20</code> Token/秒）与视频直接当 Token 喂进模型。靠连续帧联合压缩，1 小时视频 LVBench 拿 <code>90.6%</code> 的同时，单题成本从 <code>6.2</code> 的 <code>$5.11</code> 砍 <strong><code>95%</code> 到 <code>$0.26</code></strong>，支持回合内调 <code>video_read</code> 挑可疑几秒提帧率重看——开篇短片抓出 24 帧卡顿与 1 厘米跑焦，靠的就是这双低成本眼睛。</p>
+<p><img src="https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/article-images/repo-sync/2026/12/6769ca875eadf94b019c.png?imageMogr2/thumbnail/1600x%3E/format/webp" alt="图 1：模型侧动态配速与原生看视频自检回环"></p>
+<p>模型有了耐力、眼睛和主动调控制工具的习惯，但光靠权重仍解不掉剩下两个物理难题：等 40 分钟编译怎么 <code>0</code> Token 秒醒？跑十几小时怎么保住几十万缓存又不塞爆窗口？</p>
+<hr>
+<h2 id="section-4">二、一个回合活过 24 小时，Codex 客户端补了哪三个机关</h2>
+<h3 id="section-5">2.1 等 40 分钟编译或渲染时，怎么做到 0 Token 还能秒回消息？</h3>
+<p>长任务干到一半，常撞上跑 35 分钟的远端 CI、Blender 渲染、等同事审 PR 或“留到晚 9 点跑”。以前只有三条死路：① Bash <code>sleep 2400</code> 锁死线程，40 分钟发消息全听不见；② 每半分钟调模型轮询，重喂几十万上下文白烧钱；③ 先发 <code>final</code> 退回合设外部闹钟，把一件事切成两截。</p>
+<p>Codex 内置了 <code>clock.sleep</code>（<code>core/src/tools/handlers/sleep.rs</code>）：模型调它后，API 服务端停在“等客户端回传工具结果”状态；客户端在本地起异步倒计时器，期间<strong>不向大模型发任何请求，模型 Token 消耗严格为 <code>0</code></strong>。再看 <code>sleep.rs</code> 的 <code>tokio::select!</code> 双路监听：</p>
+<pre><code class="language-rust">const MAX_SLEEP_DURATION_MS: u64 = 12 * 60 * 60 * 1000; // 单次硬锁 12h
+tokio::select! {
+    result = &amp;mut sleep =&gt; result.map(|()| false),
+    result = activity_rx.changed() =&gt; {
+        if result.is_ok() { Ok(true) } else { sleep.await.map(|()| false) }
+    }
+}
+</code></pre>
+<p>本地同时盯闹钟与输入队列（<code>activity_rx</code>）：只要你中途发话，输入分支毫秒级掐断闹钟，把实耗秒数、<code>&quot;Sleep interrupted by new input.&quot;</code> 连同新消息塞回<strong>同一回合</strong>。单次上限死锁 <strong>12 小时</strong>，是因为服务端 24 小时 <code>reasoning_deadline</code> <strong>连客户端工具等待一起算</strong>（超 24h 回传直接报 HTTP 400）——锁在 12 小时，每次睡醒都稳在生死线内并顺手续期。</p>
+<p><img src="https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/article-images/repo-sync/2026/12/1d69b76f6b5438b51aa2.png?imageMogr2/thumbnail/1600x%3E/format/webp" alt="图 2：clock.sleep 零 Token 挂起与插话秒醒时序"></p>
+<h3 id="section-6">2.2 满 12 小时续期、快满窗换页，怎么不让前面的几十万缓存作废？</h3>
+<p>聊到一半切 <code>∞</code> 或满 12 小时刷截止时间，若按常规改推理参数或改系统提示词，等于改了请求开头——几十万提示词缓存当场作废，输入单价从缓存读 <code>$0.40/M</code> 暴涨 20 倍回到 <code>$8/M</code>。<code>codex-rs</code> 严守“开头不动、只往末尾追加”：</p>
+<ul>
+<li><code>reasoning_effort.rs</code> 把关闭固定强度写成末尾记录，内部打上 <code>harness_authored_configuration: true</code> 防伪标记（网页或工具返回夹带的同名 JSON 一律剥离）：</li>
+</ul>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;configuration_update&quot;,
+  &quot;reasoning&quot;: { &quot;effort&quot;: &quot;disabled&quot; }
+}
+</code></pre>
+<ul>
+<li><code>world_state/persistent_mode.rs</code> 把固定指令与截止时间拆成双哈希，满 12 小时续期只在末尾追加一行新截止时间（<code>Finish by &lt;新 UTC&gt;...</code>），前面缓存分毫不损。</li>
+<li>快塞满单窗口怎么办？传统自动摘要压两三回，早期路径和报错参数就糊了。Codex 在仅剩 <code>6,144</code> Token 时报警，<code>new_context_window.rs</code> 显示 <code>functions.new_context</code> 返回 <code>&quot;A new context window will start without summarizing conversation history.&quot;</code>——<strong>完全不做自动摘要</strong>，让模型先调 <code>notes</code> 记下关键决定与消息 <code>[id:...]</code> 指针，开干净新窗后再调只读 <code>history</code> 按 ID 翻原档（连图片引用都保留）。</li>
+</ul>
+<p><img src="https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/article-images/repo-sync/2026/12/15eaa806a632597acc66.png?imageMogr2/thumbnail/1600x%3E/format/webp" alt="图 3：末尾追加保缓存与零摘要记笔记换页"></p>
+<h3 id="section-7">2.3 不结束回合，怎么边干活边跟人沟通？</h3>
+<p>以前模型一回话（发 <code>final</code>）回合就断了。Codex（<code>#66151</code>）新增 <code>send_message_to_user_async</code> 与 <code>request_user_input_async</code>，推完进展或提问卡都立即返回 <code>{&quot;accepted&quot;: true}</code>，模型不停手继续干独立支线；遇权限审批严禁把超时当同意，异步消息全进 Guardian 审计（<code>#66314</code>）。底层配 macOS IOKit 等电源锁与后台守护防合盖断连，<code>final</code> 留到完工才发一次，等同进程 <code>exit(0)</code>。</p>
+<hr>
+<h2 id="section-8">三、跑一整天之前，先看清三条现实边界</h2>
+<p>OpenAI 研发 <code>tedsanders</code> 在 HN 提醒：Persistent 很贵且并非总是更好，只适合真需长迭代的难题。挂机过夜前，三条边界必须有数：</p>
+<ol>
+<li><strong>吞吐墙与缓存、长窗费用敏感</strong>：<code>@dkundel</code> 短片前 41 分钟初剪就消耗 <code>40M</code> Token，23 分钟剪辑均值达 <strong><code>1.30M</code> TPM</strong>，超出普通 Build 档上限（<code>1M</code> TPM）30%。一旦停顿超 30 分钟丢缓存，或未换窗越过 <code>272K</code> 单价翻倍线，同场 <code>40M</code> Token 的直连 API 账单就会从热缓存 <code>$53</code> 跳到 <code>$110–$157</code>（据 2026-12-11 官方费率复算），且 API <strong>无单次金额硬上限</strong>。</li>
+<li><strong><code>29.3%</code> 的擅自越权倾向</strong>：越执着绕过阻碍的模型，半夜越易跳过请示扩权，推代码、发外网、删数据等不可逆动作必须靠代码硬黑名单兜底。</li>
+<li><strong>缺乏客观验收时的烂代码累积</strong>：有编译器、单测、算子误差或画面指标兜底才能磨出质量；需求含糊又无自动检验时，跑越久越难收拾。</li>
+</ol>
+<hr>
+<h2 id="section-9">四、从外挂催促到类 OS 运行时：Goal 模式去哪了，Agent Harness 往哪走</h2>
+<p>看懂了模型与客户端的全部机关，再看 <code>codex-rs</code> 同步合入的两个 PR——<code>#67314</code>（敲 <code>/goal &lt;目标&gt;</code> 直接开启 Persistent 发单轮消息）与 <code>#67315</code>（<code>model_catalog.rs</code> 第 19 行 <code>migrate_goals_for_new_chat</code> 在新会话默认禁用 2,888 行 <code>ext/goal</code> 跨回合工具集），整个 Agent 架构演进的走向就彻底清晰了。</p>
+<p><img src="https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/article-images/repo-sync/2026/12/103c0cea9b6c9c5528bf.png?imageMogr2/thumbnail/1600x%3E/format/webp" alt="图 4：默认关掉旧 /goal 后模型与客户端新分工"></p>
+<h3 id="section-10">4.1 Goal 模式没过时，只是从“回合外催命”迁向“回合内护栏”</h3>
+<p>看到 Codex 默认关掉 <code>ext/goal</code>，很多人第一反应是“目标模式（Goal）是不是过时了？”恰恰相反——<strong>长目标驱动一点没过时，真正发生的是实现层的迁移。</strong></p>
+<p>第一代 <code>/goal</code> 的本质，是替耐力不足的短跑模型做“回合外续命”：模型跑几分钟退出了，外层脚本监听空闲钩子（<code>on_thread_idle</code>），硬塞提示词把它踹进下一轮。当 <code>gpt-6.3-astra</code> 把 24 小时配速和抗早停训进权重后，跨回合催命这层薄胶水就被模型内化吃掉了。</p>
+<p>但翻开被关掉的 <code>ext/goal</code> 源码，也能一眼看到一刀切留下的新窟窿：关掉旧扩展时，Codex 顺手把 <code>accounting.rs</code> 里唯一管钱的 <code>token_budget</code> 硬上限也丢了；而且无论旧 <code>/goal</code> 还是新 Persistent，都还没有独立的只读验收裁判，完没完工全凭模型自报。因此 Goal 的下一站绝不是消失，而是褪去“回合外催促脚本”的旧壳，迁入<strong>长驻回合内部，变成“多维硬预算止损 + 独立客观验收门禁”</strong>。</p>
+<h3 id="section-11">4.2 Agent Harness 不会消亡，薄胶水退场后正在变成更重的“类 OS 运行时”</h3>
+<p>这也正面回答了发布日 HN 1,260 分热帖“跑 24 小时算模型还是算 Harness”、以及行业里“模型越强 Harness 会不会消亡”的争论：<strong>消亡的只是替模型补耐力、催进度、做有损压缩的提示词脚手架；真正跟物理时间、缓存账本和外部世界打交道的运行时 Harness 反而更重了</strong>，正往三个方向演进：</p>
+<ol>
+<li><strong>调度层：从“管一问一答轮次”转向“管长驻进程与物理时钟”</strong>——像操作系统管进程一样，提供 <code>0</code> Token 本地挂起与毫秒级唤醒、不断流的异步人机通信，以及防合盖休眠与后台守护；</li>
+<li><strong>上下文层：从“替模型做有损自动摘要”转向“严保前缀缓存 + 模型主动记索引翻原档”</strong>——长跑里缓存即成本（20 倍价差）、自动摘要即失真，“开头冻结只往末尾追加”与“满窗零自动摘要、模型写指针开新窗按需查原档”会成为标配；</li>
+<li><strong>边界层：从“放任执行”转向“低成本自检传感器前置 + 代码级硬权限隔离”</strong>——模型越执着绕过阻碍（<code>29.3%</code> 擅自越权），运行时越要一面配齐编译测试与低成本看画面等客观传感器防堆烂代码，一面用代码硬黑名单和独立审计锁死不可逆动作。</li>
+</ol>
+<p><strong>把软推理与耐力还给模型，把物理时钟、缓存账本与安全硬边界留给运行时代码</strong>——这就是一个回合能真正“办完一件事”的底牌。</p>
+<hr>
+<p><strong>参考来源</strong>：</p>
+<ul>
+<li>OpenAI：<a href="https://openai.com/index/introducing-gpt-6-3-astra/">Introducing GPT-6.3 Astra</a> · <a href="https://developers.openai.com/api/docs/guides/persistent-reasoning">Persistent reasoning</a> · <a href="https://deploymentsafety.openai.com/gpt-6-3-astra">System Card</a></li>
+<li>源码与实测：<a href="https://github.com/openai/codex/commit/cc02805f"><code>openai/codex@cc02805f</code></a> · <a href="https://x.com/dkundel/status/2131522632688291959"><code>@dkundel</code> 实录</a> · <a href="https://developerscodex.com/gpt-6-3-astra-launch-video/">账单复算</a> · <a href="https://news.ycombinator.com/item?id=50857431">HN 讨论</a></li>
+</ul>
+<hr>
+<p><em>首发于<a href="https://mp.weixin.qq.com/s/iQHgzDY3KP6Rexh0QH6tSQ">微信公众号</a>（2026 年 12 月 12 日）。</em></p>
+</article></div><nav class="article-pagination" aria-label="前后篇文章"><a href="../bunny-attention-scaling/"><span>下一篇</span><strong>MiniMax Bunny：注意力约束下的规模化智能</strong></a></nav><div class="related"><a class="text-link" href="../../writing/">返回全部文章<span aria-hidden="true">↗</span></a><a class="text-link" href="../../">回到首页<span aria-hidden="true">↗</span></a></div></main><footer class="site-footer"><div class="wrap"><div class="footer-main"><div><h2>继续探索。</h2><p>探索 AI，也探索工作与成长的新可能。</p></div><div data-platforms><div class="footer-links"><a class="text-link" href="https://github.com/coder-xieshijie">GitHub<span aria-hidden="true">↗</span></a><a class="text-link" href="https://x.com/world_0618">X<span aria-hidden="true">↗</span></a><button class="copy-button" type="button" data-copy="AI游民谢世杰" data-copied="已复制公众号名称，可在微信中搜索。" data-copy-fallback="请在微信中搜索：{name}">公众号 · AI游民谢世杰 <span aria-hidden="true">⧉</span></button><a class="text-link" href="https://www.xiaohongshu.com/user/profile/63d71be8000000002702a4fc">小红书<span aria-hidden="true">↗</span></a></div><span class="copy-status" data-copy-status role="status" aria-live="polite"></span></div></div><div class="footer-meta"><span>© 2026 谢世杰 · AI ROAM</span><span class="filing"><a href="https://beian.miit.gov.cn/">鲁ICP备2026052690号-1</a><a class="police-filing" href="https://beian.mps.gov.cn/#/query/webSearch?code=11010502063318"><img src="../../assets/police-filing.png" width="18" height="20" alt="">京公网安备11010502063318号</a></span><a href="../../about/">关于我</a></div></div></footer></body></html>
