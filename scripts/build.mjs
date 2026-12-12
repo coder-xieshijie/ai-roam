@@ -253,7 +253,7 @@ async function build(L) {
         if (depth === 2) headings.push({ id, label });
         return `<h${depth} id="${id}">${label}</h${depth}>\n`;
       };
-      article = marked.parse(md, { renderer, gfm: true }).replace(cosImage, `$1?${cosResize}"`);
+      article = marked.parse(md, { renderer, gfm: true }).replace(cosImage, `$1?${cosResize}"`).replace(/<table>([\s\S]*?)<\/table>/g, '<div class="table-scroll"><table>$1</table></div>');
     }
     const key = articleKey(L, a);
     const other = locales[L.other];

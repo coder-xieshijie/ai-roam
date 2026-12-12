@@ -708,7 +708,7 @@ code {
   border-top: 1px solid var(--line);
   margin: 40px 0;
 }
-.prose hr + p {
+.prose hr + p:last-child {
   font-size: 13px;
   color: var(--muted);
 }
