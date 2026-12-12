@@ -69,7 +69,7 @@
       "descriptionHtml": "视频和游戏还在做，做好了放上来。<br>现在这里有我开源的 Skills 和写过的文章。",
       "primary": "开始探索",
       "secondary": "先读一篇文章",
-      "secondaryPath": "writing/",
+      "secondaryPath": "writing/bunny-attention-scaling/",
       "avatarAlt": "谢世杰",
       "greeting": "你好，我是谢世杰。",
       "role": "MiniMax Code 高级研发工程师。",
@@ -146,7 +146,7 @@
       "eyebrow": "RECENT NOTES",
       "title": "最近的记录",
       "project": "更新项目介绍 · {name}",
-      "articleNew": "修订文章 · {title}",
+      "articleNew": "新文章 · {title}",
       "articleRevised": "修订文章 · {title}"
     },
     "closing": {
@@ -375,6 +375,15 @@
     }
   ],
   "articles": [
+    {
+      "slug": "bunny-attention-scaling",
+      "title": "MiniMax Bunny：注意力约束下的规模化智能",
+      "summary": "大模型遵循 Scaling Law 持续变强，唯独人的单核注意力没有。像管显存一样管注意力：111 道真题下的 90/10 主从配模经济账，以及 Bunny 开源代码里的四刀工程减法。",
+      "published": "2026-12-10",
+      "updated": "2026-12-10",
+      "topic": "AI 实践",
+      "reading": "14 分钟"
+    },
     {
       "slug": "prompt-context-harness",
       "title": "Prompt、Context、Harness：小红书工作记录演进总结",
@@ -1120,8 +1129,8 @@
     }
   ],
   "featuredArticles": [
+    "bunny-attention-scaling",
     "prompt-context-harness",
-    "ai-code-review-precision",
-    "fine-tuning-code-model"
+    "ai-code-review-precision"
   ]
 }

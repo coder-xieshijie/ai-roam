@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>MiniMax Bunny：注意力约束下的规模化智能 · 自用网站</title><meta name="description" content="大模型遵循 Scaling Law 持续变强，唯独人的单核注意力没有。像管显存一样管注意力：111 道真题下的 90/10 主从配模经济账，以及 Bunny 开源代码里的四刀工程减法。"><meta property="og:type" content="article"><meta property="og:title" content="MiniMax Bunny：注意力约束下的规模化智能 · 自用网站"><meta property="og:description" content="大模型遵循 Scaling Law 持续变强，唯独人的单核注意力没有。像管显存一样管注意力：111 道真题下的 90/10 主从配模经济账，以及 Bunny 开源代码里的四刀工程减法。"><link rel="canonical" href="https://xieshijie.cn/writing/bunny-attention-scaling/"><link rel="alternate" hreflang="zh-CN" href="https://xieshijie.cn/writing/bunny-attention-scaling/"><link rel="alternate" hreflang="en" href="https://xieshijie.cn/en/writing/bunny-attention-scaling/"><link rel="alternate" hreflang="x-default" href="https://xieshijie.cn/writing/bunny-attention-scaling/"><meta name="theme-color" content="#f4f0e6"><link rel="icon" type="image/x-icon" href="../../assets/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/site.css?v=06085cb301c9"><script src="../../assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">跳到正文</a><header class="site-header wrap"><nav class="nav" aria-label="主导航"><a href="../../projects/">作品</a><a href="../../writing/" aria-current="page">文章</a><a href="../../about/">关于</a></nav><a class="brand" href="../../" aria-label="自用网站首页"><img src="../../assets/brand-robot.png" width="36" height="36" alt=""><span>自用网站<small>SHIJIE / KEEP ROAMING</small></span></a><div class="header-end"><nav class="lang-switch" aria-label="语言"><span aria-current="true" lang="zh-CN">中文</span><span class="lang-sep" aria-hidden="true">/</span><a href="../../en/writing/bunny-attention-scaling/" lang="en" hreflang="en">EN</a></nav><a class="nav-github" href="https://github.com/coder-xieshijie">GitHub ↗</a></div></header><main id="main" class="wrap"><header class="page-intro article-header"><div class="breadcrumb"><a href="../../writing/">文章</a><span>/</span><span>AI 实践</span></div><h1>MiniMax Bunny：注意力约束下的规模化智能</h1><p class="lead">大模型遵循 Scaling Law 持续变强，唯独人的单核注意力没有。像管显存一样管注意力：111 道真题下的 90/10 主从配模经济账，以及 Bunny 开源代码里的四刀工程减法。</p><div class="article-meta"><span>谢世杰</span><span>发表于 <time datetime="2026-12-10">2026-12-10</time></span><span>约 14 分钟</span><a href="../../en/writing/bunny-attention-scaling/" lang="en" hreflang="en">Read in English</a></div></header><div class="reading-layout"><nav class="toc" aria-label="文章目录"><h2>本文目录</h2><a href="#section-1">一、核心矛盾：大模型智能有 Scaling Law，唯独人的注意力没有</a><a href="#section-2">二、先算清两档经济账：什么时候别用它，什么时候用它省 55%–77%</a><a href="#section-3">三、把多 Agent 做成“减法”：开源代码里四个最反直觉的设计</a></nav><article class="prose" id="article-body"><p><img src="https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/article-images/repo-sync/2026/12/172fca1f345c457a206d.png?imageMogr2/thumbnail/1600x%3E/format/webp" alt="Cover: MiniMax Bunny：注意力约束下的规模化智能"></p>
+<blockquote>
+<p>大模型遵循 Scaling Law 持续变强，但人的注意力始终十分有限。随着模型智能水平不断提升，如何用有限的注意力撬动规模化智能的杠杆，成了越来越迫切的问题。</p>
+<p>MiniMax Code Agent 团队结合自身实践与思考推出了 <strong>Bunny</strong>，尝试回答这件事：怎么像大模型管显存一样管好人的单核注意力，怎么在产品设计上做减法，从而在注意力有限的前提下，把前沿模型的能力真正发挥出来。</p>
+</blockquote>
+<p>写下这行字时，我的屏幕上只开着一个 <strong>Bunny</strong> 主对话框，后台却并排跑着三条工作线：一条给预发分支的事件收发模块做收口，一条核对技术报告第四章的评测账单，还有一条在检索刚以 MIT 协议公开的核心源码、筹备你眼前的这篇文章。</p>
+<p>倒回一个月前，我们自己还是最狼狈的“多窗口受害者”。为了把强模型用满，我每天同时摊开七八个编码窗口，手指不停按 <code>Cmd+Tab</code> 切屏：刚在 A 窗口敲完接口规矩，又得复制粘贴到 B、C、D 窗口；切回来发现 E 窗口卡在权限确认上干等了二十分钟，F 窗口看漏一行报错已经顺着错路改了十几个文件。代码提交涨得飞快，人却沦为了替一群 Agent 传话、催进度、兜底返工的“人肉路由器”。</p>
+<p><img src="https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/article-images/repo-sync/2026/12/716c802f557c1afbe65e.png?imageMogr2/thumbnail/1600x%3E/format/webp" alt="首图：MiniMax Code 中的 Bunny 三栏全景工作台——左栏项目与 90/10 主从配模导航、中栏单一主对话并发统筹与金字塔汇报、右栏「我的事项」与一页简报面板"></p>
+<p>随开源同步发布的《MiniMax Code: Harness Engineering for Agent Efficiency》报告与今日官方公众号解读，前半部回答了单任务怎么省下一半 Token；我们做 Bunny 想答的是更痛的下半题：<strong>当旗舰模型已经能独立干完半小时重活时，真正卡住规模化产出的不再是模型智商，而是负责拍板的你只有一个单核大脑。</strong></p>
+<hr>
+<h2 id="section-1">一、核心矛盾：大模型智能有 Scaling Law，唯独人的注意力没有</h2>
+<p>算力有摩尔定律，大模型的训练智能上限与并发会话数都有 Scaling Law——只要给算力，模型每代都在变强，随时能拉起二十路会话同时干活。<strong>唯独人的注意力没有 Scaling Law</strong>：每天深度专注的时长、同时盯得过来的事（<code>3–5</code> 件）、被打断后找回思路的耗时（<code>10–25</code> 分钟），几十年来都是生理常数。省了点机器 Token 却让人切屏传话，只是把算力账单转嫁成了更昂贵的注意力税。</p>
+<p>拆开看，你投入在 Agent 上的主动注意力 <em>A</em> 只有两块：</p>
+<p><strong>A = T + O</strong></p>
+<p><em>T</em> 是只有你能拍板的目标品味与价值判断，<em>O</em> 是切窗重理上下文、重复讲规矩、翻过程日志的协调搬运税。在质量不降的前提下，唯一目标就是守住 <em>T</em>、把搬运税 <em>O</em> 压向零。</p>
+<p><img src="https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/article-images/repo-sync/2026/12/14c6dfd59d822c8cbd35.png?imageMogr2/thumbnail/1600x%3E/format/webp" alt="图 1：模型智能与并发指数曲线 vs 人类单核注意力水平常数剪刀差"></p>
+<p><strong>看到这你可能会问：既然今天已经有 1M 大窗口，把所有事全塞进同一个聊天框，不就不用切窗了吗？</strong> 我们在 <code>MiniMax Code</code> 里拿 24 道混合真题（SWE-bench Verified、Terminal-Bench 2.1、LiveSQLBench、OfficeQA 与 GDPval）跑了 8 组共 <strong>384 次原生任务评估</strong>（报告 §4.3）。把 3 件事混塞进同一大窗时，多路日志交织刷屏，人的首次阅读负担反而暴涨到单窗分跑的 <strong><code>2.06×</code></strong>（<code>78,781</code> vs <code>35,927</code> tokens）；硬塞 5 件事时，模型强行合并摘要，直接多丢了 2 道原本能过的题。换成 Bunny 单主对话统筹、后台隔离子会话执行后，跨窗搬运近乎归零，在 <strong>45 组</strong>读写与切换速率参数下，折算注意力 <strong>100% <code>&lt; 1.0</code>（零反转）</strong>。</p>
+<p><strong>表 1：多任务并发下的人类注意力负担实测对照（报告 §4.3，24 题 × 384 次运行）</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>并发协作方式</th>
+<th>折算注意力比值</th>
+<th>跨窗切换与搬运</th>
+<th>3 事升至 5 事表现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>手开多窗来回切</strong>（多单窗并行对照）</td>
+<td><strong><code>1.00×</code></strong>（基准）</td>
+<td><code>8.03–16.83</code> 分钟</td>
+<td>负担陡增至 <code>1.45×–2.39×</code>，人沦为切屏路由器</td>
+</tr>
+<tr>
+<td><strong>1M 同窗混塞</strong>（共享大窗混跑）</td>
+<td>3 事反增至 <strong><code>2.06×</code></strong></td>
+<td>表面 0 切窗，过程交织刷屏</td>
+<td>5 事强行合并摘要，<strong>多丢 2 道通过题</strong></td>
+</tr>
+<tr>
+<td><strong>Bunny 单主对话统筹</strong>（主从隔离协调）</td>
+<td><strong><code>0.32×–0.80×</code></strong>（45 组参数 100% <code>&lt;1.0</code>，0 反转）</td>
+<td><strong>近乎归零</strong>（6 组并发×配模条件中 5 组为 <code>0.00</code>）</td>
+<td>跨并发近乎持平（<code>0.89×–1.30×</code>），质量紧贴基线</td>
+</tr>
+</tbody></table></div>
+<p><em>注：表 1 基于固定模拟用户与跨越人机边界的可见文本/会话切换次数折算；固定注意力预算下的真人秒表计时实验在下一步推进中。</em></p>
+<p><strong>那反过来，为什么人肉开五六个独立窗口很快也会崩？</strong> 因为负责审阅拍板的<strong>你是整套并发流里唯一的单线程服务器</strong>。按单服务器排队论积压因子公式：</p>
+<p><strong>待审积压因子 = ρ / (1 − ρ)</strong></p>
+<p>当审阅忙碌度 <em>ρ</em> 处在 <code>50%</code> 水位时，积压因子为 0.5 / (1 − 0.5) = 1；一旦被多路并发顶到 <code>95%</code>，门口待审积压就会飙升至 0.95 / (1 − 0.95) = <strong>19 倍</strong>。未经核验堆在桌面的半成品只会变成日后双倍返工的欠条——<strong>产出不成资产，就是负债</strong>。所以 Bunny 借用了大模型突破显存墙的同构思路做<strong>主从注意力分级卸载</strong>：把 <code>90%</code> 读代码、跑命令、试错的过程冷卸载到后台子会话，主对话“热显存”只留给你的价值拍板 <em>T</em>。</p>
+<p><img src="https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/article-images/repo-sync/2026/12/20553666828871a766ff.png?imageMogr2/thumbnail/1600x%3E/format/webp" alt="图 2：单服务器排队论 ρ/(1−ρ) 在 95% 忙碌度飙升至 19 倍积压拐点与 A = T + O"></p>
+<hr>
+<h2 id="section-2">二、先算清两档经济账：什么时候别用它，什么时候用它省 55%–77%</h2>
+<p>算完注意力账，最现实的顾虑就是钱包：不少多 Agent 工具最招开发者反感的，就是不管大事小事默认在后台偷偷拉起一堆子 Agent，十几分钟烧穿周额度。</p>
+<p>所以<strong>先说清楚什么时候别用 Bunny：手头只有 1 件紧耦合的事（<em>K</em> = 1），别绕它，直接开普通 <code>M4</code> 窗口单干。</strong> 我们在 63 道任务（每臂 189 次运行）上诚实测过协调层的底噪——单任务多绕一层协调，既多付一份子会话静态前缀、又多走一轮核验，总 Token 反而多花 <strong><code>31%–41%</code></strong>。单线攻坚，普通 <code>M4</code> 快刀直入最划算。</p>
+<p><strong>但只要进入第二档——手头有 3–5 件以上事并行，或人要离开座位异步推进（内部线上超半数派工发生在离桌期），经济账就会彻底反转。</strong></p>
+<p>委派流里存在悬殊的 <strong>90/10 角色不对称</strong>：后台读大仓、改代码、跑测试占约 <strong><code>90%</code></strong> Token；主对话仅占约 <strong><code>10%</code></strong>，却决定了隐含约束识别、拆解与验收把关的上限。铁律只有一句：<strong>省钱绝不能省在 10% 的大脑上</strong>——用旗舰 <strong><code>MiniMax M4</code></strong> 坐镇主对话，把 <code>90%</code> 执行重活交给快模型（如 <code>MiniMax M3.1 Flash</code> 或 <code>DeepSeek V4.1 Flash</code>）。</p>
+<p>我们在 <strong>111 道工程与知识工作真题 × 4 轮</strong>（报告 §4.4）上实测了配对曲线。<strong>为了在同等多任务委派形态下公平算账，我们直接拿“全用旗舰 <code>M4</code> 跑多会话委派”（<code>M4 High + M4 Medium</code>，中国大陆公开 API 无折扣目录价 <code>12.87</code> 元/题，<code>Q = 0.700</code>）作 <code>1.00×</code> 基准</strong>：</p>
+<ul>
+<li><strong>黄金甜点区（<code>10% M4 + 90% Flash</code>）</strong>：单题成本直降至 <strong><code>0.23×–0.45×</code>（省 <code>55%–77%</code>，仅 <code>2.97–5.73</code> 元/题）</strong>，质量紧咬 <strong><code>0.676–0.689</code></strong>（<code>M4 High + Flash</code> 达 <code>0.688–0.689</code> vs <code>0.700</code>）。</li>
+<li><strong>反面死区（快模型管大模型 <code>Flash + M4</code>）</strong>：反过来让快模型当管家指挥 <code>M4</code> 干活，超 <code>94%</code> Token 照样烧在昂贵的 <code>M4</code> 上。更要命的是弱主控意识不到自己何时撞上了能力墙（内部 344 道题实测它遇难主动求助率仅 <strong><code>22%</code></strong>），结果成本反倒贵至 <strong><code>1.08×</code></strong>，均分跌到 <strong><code>0.654</code></strong>。</li>
+</ul>
+<p>把这批实测点投到“成本—质量”平面上，左上角的省钱甜点区与右下角的反配死区一眼就能分清：</p>
+<p><img src="https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/article-images/repo-sync/2026/12/f1a63f36854335cb2152.png?imageMogr2/thumbnail/1600x%3E/format/webp" alt="图 3：111 道真题主从模型配对“成本—质量”帕累托散点与前沿折线（报告 §4.4 实测）"></p>
+<p>但光配对 <code>10% M4 大脑 + 90% Flash 手脚</code> 还不够——如果协调流程本身繁琐啰嗦，再强的模型组队也会在传话和汇报里把人的耐心耗光。</p>
+<hr>
+<h2 id="section-3">三、把多 Agent 做成“减法”：开源代码里四个最反直觉的设计</h2>
+<p><strong>模型每代都在变强，替上一代弱模型绑的局部流程拐杖，到下一代全会变成捆住模型手脚、刷爆人类屏幕的累赘；只有优化人机交互结构的减法才能跨模型代际存活。</strong> 复盘开源仓，我们守住了一条极简分界：关乎信任底线的不变量一行提示词都不赌，全交代码硬锁死；关乎拆解与验收的语义判断不绑死板规则，全交给 <code>10%</code> 的 <code>M4</code> 大脑（完整“连砍六刀”翻车史留到 12.26 大会细聊，这里顺着派单、交卷、开口到主窗口长跑先拆体感最深的四刀）。</p>
+<h3 id="section-4">1. 派下去不失真：砍掉多层经理传话与保姆步骤，代码级强拼原话</h3>
+<p>早期我们试过三级套娃编排，层层摘要转述曾把一份 <strong><code>875</code> 行</strong>的方案削剩 <strong><code>279</code> 行</strong>，附带禁区几乎丢光；主助手若留着浏览器点击或长调研工具，还会忍不住在前台连跑几十轮，把主窗口卡死半个多小时。</p>
+<p>现在的开源实现直接<strong>在协议层把派工深度硬锁为 <code>1</code> 层</strong>（子会话再派单直接拒止），并清空主助手的耗时重工具。主助手不替未读全仓代码的执行会话瞎编保姆步骤，只定目标与完成标准；<strong>底层代码则强制把你的用户原话一字不改附在任务末尾</strong>，自动带齐本轮附件与全局规矩，让干活模型对着一手原话自主发挥。</p>
+<h3 id="section-5">2. 交回来不糊弄：干净视角先替你验完实物，再在一页简报里记好账</h3>
+<p>一手原话派下去了，下一个坑立刻出在交卷那一刻——干活模型的口头自报平均只覆盖 <strong><code>9.4%</code></strong> 的真实动作。早期我们写死过“必挑一错”，结果把 8 道题里 7 道好结果硬改坏了；换成每单拉独立重型复核会话，又吃掉四成算力、耗时翻倍；项目文档还配过四页重叠 Wiki，连自己都分不清写哪页。</p>
+<p>砍掉这些加法后，交付只剩两步：<strong>第一步先验货</strong>，零成本程序查完整性，再以<strong>零历史包袱的干净视角</strong>查验真实文件或运行结果，不过关打回返工；<strong>第二步顺手记好账</strong>，四页 Wiki 砍成唯一一页<strong>「事项简报」</strong>，分清“随口探讨”与“已拍板决定”，通用纠正记入规矩账本让后续任务自动带上、下次免重述。</p>
+<p><img src="https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/article-images/repo-sync/2026/12/5793e1b79e784d9332aa.png?imageMogr2/thumbnail/1600x%3E/format/webp" alt="图 4：一层直派拼原话、干净视角验实物与一页简报规矩复利闭环"></p>
+<h3 id="section-6">3. 开口不刷屏：从三本汇报书里改出来的 1 分钟 ~450 字金字塔汇报</h3>
+<p>实物验过了、账也记好了，紧接着卡人脖子的关口就是它怎么向你开口。拉出早期 3,400 多条 Bunny 消息一算，中位数高达 <strong><code>488</code> 字</strong>，而同事间日常免追问沟通只有 <strong><code>46</code> 字</strong>；早期靠提示词约“无事回无”，甚至闹出过连蹦十几个“无”字的笑话。后来我们在协议层把“后台记账”和“前台找人”物理拆开：没有新结论由代码直接静默收尾，密集通知合批限流，仅遇方向分叉或登录、付款、对外发布三道红线才准开口。</p>
+<p>那必须开口时怎么把话说短、说透？产品负责人<strong>星筑</strong>买来三本经典著作——<strong>周国元《麦肯锡结构化战略思维》、Lee LeFever《讲解的艺术》、斋藤孝《如何把话说清楚》</strong>——拆解人类听汇报的认知极限，按中文约 <code>400</code> 字/分钟阅读速率，把单轮汇报锁死在<strong>约 1 分钟、<code>~450</code> 字</strong>。重写后的汇报 Prompt 只留三层金字塔：<strong>塔尖首句直答最初问题并附结果链接；塔身最多给 3 条核心判断与硬证据，只给判断不倒过程流水账，砍掉“进展：/风险：”空标签；塔底一句指明明细去处，需拍板时在末尾单列唯一决定与推荐方案，严禁“需要的话我可以展开”式客套。</strong> 配合代码层对后台长回报做<strong>首段预览截流</strong>，主对话回报阅读负担直降 <strong><code>78.6%</code></strong>。</p>
+<p><img src="https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/article-images/repo-sync/2026/12/6ed90be24e0dc5c8ef9a.png?imageMogr2/thumbnail/1600x%3E/format/webp" alt="图 5：早期 488 字流水账长卷与 1 分钟 ~450 字三层金字塔汇报体量对比（阅读负担 -78.6%）"></p>
+<h3 id="section-7">4. 主窗口长跑不糊涂：不等 95% 满窗撞墙，60% 水位趁清醒异步换页</h3>
+<p>单次汇报压进了一分钟，但一条永不关窗的主对话连续跑上几天甚至几周，为什么不会越聊越糊涂？传统做法是等上下文塞到 <code>95%</code> 满窗撞墙才被动硬截断——那恰恰是在模型注意力最涣散的时刻让它写交接摘要，关键附带禁区一压就丢，前台还得干等压缩读条。</p>
+<p>Bunny 换成了在 <strong><code>60%</code> 容量水位趁模型还清醒时后台异步软压缩换页</strong>，前台对话零卡顿切换，同时保留按需回查更早原文的检索通道（规矩账本与事项简报跨换页原样保留）。在 BEAM 1M 长程基准（报告 §3.5）上，这套组合让得分从关掉检索时的 <strong><code>0.47</code> 跃升至 <code>0.65</code></strong>，就算把后台压缩器的开销全算进去，综合总成本依然压在 <strong><code>0.77×</code></strong>（净省 <code>23%</code>；完整检索机制与消融细节我留到下周专篇单独拆解）。</p>
+<p><img src="https://coder-xieshijie-img-1253784930.cos.ap-beijing.myqcloud.com/article-images/repo-sync/2026/12/7c3b1587024cf276ea9e.png?imageMogr2/thumbnail/1600x%3E/format/webp" alt="图 6：传统 95% 满窗撞墙悬崖折线与 Bunny 60% 水位异步软压缩平稳锯齿折线对比"></p>
+<p>从一层直派、干净验货、一分钟金字塔汇报到 <code>60%</code> 清醒换页，所有减法其实只做了一件事：<strong>把九成繁杂的过程与搬运税 <em>O</em> 卸载给后台快模型与代码硬约束，把你唯一的单核注意力完完整整留给真正定义方向的价值拍板 <em>T</em>——让前沿智能的规模化增长，重新站到你这一边。</strong></p>
+<hr>
+<p>今天在 <strong>MiniMax Code 桌面端</strong>左侧栏点开 <strong>Bunny</strong>（推荐在设置里配好 <code>10% M4 + 90% Flash</code> 主从组合）即可上手：</p>
+<ul>
+<li><strong>MIT 开源仓库</strong>：<a href="https://github.com/MiniMax-AI/minimax-code">MiniMax-AI/minimax-code</a></li>
+<li><strong>使用指南与技术报告</strong>：<a href="https://code.minimax.cn/docs/bunny/overview">Bunny 官方文档</a> · 技术报告 <a href="https://github.com/MiniMax-AI/minimax-code/blob/main/docs/MiniMax_Code_Technical_Report.pdf">MiniMax Code: Harness Engineering for Agent Efficiency (PDF)</a> · 单会话效率解读 <a href="https://mp.weixin.qq.com/s/0L9RHlKzCfA6CMpDa7LLLw">《MiniMax Code: Token Efficiency is all you need》</a></li>
+<li><strong>下篇预告</strong>：下周起继续拆解 Bunny 背后的系列技术细节：<ul>
+<li><strong>《主对话无限上下文：60% 软压缩与原文检索》</strong></li>
+<li>一层直派的任务派发与高信噪比回传机制</li>
+<li>Bunny 的 Always-On 设计哲学与主动性边界</li>
+</ul>
+</li>
+</ul>
+</article></div><nav class="article-pagination" aria-label="前后篇文章"><a href="../prompt-context-harness/"><span>下一篇</span><strong>Prompt、Context、Harness：小红书工作记录演进总结</strong></a></nav><div class="related"><a class="text-link" href="../../writing/">返回全部文章<span aria-hidden="true">↗</span></a><a class="text-link" href="../../">回到首页<span aria-hidden="true">↗</span></a></div></main><footer class="site-footer"><div class="wrap"><div class="footer-main"><div><h2>继续探索。</h2><p>探索 AI，也探索工作与成长的新可能。</p></div><div data-platforms><div class="footer-links"><a class="text-link" href="https://github.com/coder-xieshijie">GitHub<span aria-hidden="true">↗</span></a><a class="text-link" href="https://x.com/world_0618">X<span aria-hidden="true">↗</span></a><button class="copy-button" type="button" data-copy="AI游民谢世杰" data-copied="已复制公众号名称，可在微信中搜索。" data-copy-fallback="请在微信中搜索：{name}">公众号 · AI游民谢世杰 <span aria-hidden="true">⧉</span></button><a class="text-link" href="https://www.xiaohongshu.com/user/profile/63d71be8000000002702a4fc">小红书<span aria-hidden="true">↗</span></a></div><span class="copy-status" data-copy-status role="status" aria-live="polite"></span></div></div><div class="footer-meta"><span>© 2026 谢世杰 · AI ROAM</span><span class="filing"><a href="https://beian.miit.gov.cn/">鲁ICP备2026052690号-1</a><a class="police-filing" href="https://beian.mps.gov.cn/#/query/webSearch?code=11010502063318"><img src="../../assets/police-filing.png" width="18" height="20" alt="">京公网安备11010502063318号</a></span><a href="../../about/">关于我</a></div></div></footer></body></html>
