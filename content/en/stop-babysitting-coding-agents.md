@@ -241,4 +241,4 @@ In Codex, write `$` instead of `/`.
 
 ---
 
-*First published on [X](https://x.com/world_0618/status/2107848503305113972) on October 7, 2026.*
+*First published on [X](https://x.com/Shijie_MiniMax/status/2107848503305113972) on October 7, 2026.*

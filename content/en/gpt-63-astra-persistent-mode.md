@@ -139,4 +139,4 @@ That division also settles the 1,260-point launch-day Hacker News debate over wh
 
 ---
 
-*First published on [X](https://x.com/world_0618/status/2131737001275572684) on December 12, 2026.*
+*First published on [X](https://x.com/Shijie_MiniMax/status/2131737001275572684) on December 12, 2026.*
