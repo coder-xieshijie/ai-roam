@@ -1,6 +1,6 @@
 /* Self-hosted open-source subsets; regenerate with scripts/subset-fonts.py when homepage copy changes. */
-@font-face{font-family:'Roam WenKai';font-weight:400;font-style:normal;font-display:swap;src:url('./fonts/wenkai.woff2?v=134c88ad6786') format('woff2')}
-@font-face{font-family:'Roam Plex';font-weight:400;font-style:normal;font-display:swap;src:url('./fonts/plex-sans-sc.woff2?v=653caa4e1085') format('woff2')}
+@font-face{font-family:'Roam WenKai';font-weight:400;font-style:normal;font-display:swap;src:url('./fonts/wenkai.woff2?v=7ed7fdf997eb') format('woff2')}
+@font-face{font-family:'Roam Plex';font-weight:400;font-style:normal;font-display:swap;src:url('./fonts/plex-sans-sc.woff2?v=581a90edd25f') format('woff2')}
 @font-face{font-family:'Roam Mono';font-weight:400;font-style:normal;font-display:swap;src:url('./fonts/plex-mono.woff2?v=4175d29247e2') format('woff2')}
 .home{--d-paper:#f4f0e6;--d-ink:#3c3e34;--d-muted:#67695c;--d-line:#d8d2c3;--d-accent:#b75b42;--d-sans:'Roam Plex','PingFang SC','Microsoft YaHei',sans-serif;--d-title:'Roam WenKai','Songti SC',serif;--d-mono:'Roam Mono',ui-monospace,SFMono-Regular,Consolas,monospace;margin:0;background:var(--d-paper);color:var(--d-ink);font:15px/1.85 var(--d-sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 .home *{box-sizing:border-box}
@@ -275,17 +275,6 @@
 
 .home .d-footer{padding-bottom:36px}.home .d-replay{bottom:24px}
 .h-manual-example a:hover{color:var(--d-accent)}
-.h-contributions{display:grid;grid-template-columns:1fr 2fr;gap:65px;border-top:1px solid var(--d-line);padding:48px 0 60px}
-.h-contributions h2{font:400 27px/1.5 var(--d-title);margin:10px 0 15px}
-.h-contributions header>p:last-child{font-size:12px;color:var(--d-muted);max-width:210px}
-.h-contribution-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;font:10px/1.8 var(--d-mono);color:var(--d-muted)}
-.h-contribution-meta>span:last-child{color:#697558}
-.h-contribution h3{font:400 29px/1.6 var(--d-title);margin:18px 0 17px;text-wrap:balance}
-.h-contribution>p{font-size:14px;line-height:2}
-.h-contribution .h-contribution-detail{font-size:12px;color:var(--d-muted);margin-top:9px}
-.h-contribution>.d-link{margin-top:22px;color:var(--d-accent);border-bottom:1px solid var(--d-line);padding-bottom:7px}
-@media(max-width:800px){.h-contributions{grid-template-columns:1fr;gap:28px;padding:35px 0 45px}.h-contributions header>p:last-child{max-width:none}}
-@media(max-width:520px){.h-contribution h3{font-size:25px}.h-contribution-meta{font-size:9px}.h-contribution>p{font-size:13px}}
 .h-reading-picks{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--d-line)}
 .h-reading-picks li{border-bottom:1px solid var(--d-line)}
 .h-reading-picks a{display:grid;grid-template-columns:1fr 16px;gap:5px 14px;padding:16px 0;font-size:13px;line-height:1.8}

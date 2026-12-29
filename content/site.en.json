@@ -112,13 +112,6 @@
       ],
       "signature": "ShiJie Xie / AI Roam"
     },
-    "contributions": {
-      "eyebrow": "CONTRIBUTING IN THE OPEN",
-      "title": "Open-source contributions",
-      "text": "Problems I hit in real work, fixed in the tools we share.",
-      "merged": "Merged",
-      "link": "See the pull request"
-    },
     "updates": {
       "eyebrow": "RECENT NOTES",
       "title": "Recent updates",
@@ -136,19 +129,21 @@
   "pages": {
     "projects": {
       "title": "Work",
-      "description": "dev-skills: an agent workflow from requirement to mergeable PR.",
+      "description": "dev-skills and mcode-plugins: an agent workflow from requirement to mergeable PR, and appearance plugins for MiniMax Code.",
       "eyebrow": "WORK / OPEN SOURCE",
       "h1": "Putting ideas to work.",
-      "leadHtml": "A set of Skills that takes a requirement to a mergeable PR.<br>These are my public projects.",
+      "leadHtml": "A set of Skills that takes a requirement to a mergeable PR, and appearance plugins for MiniMax Code.<br>These are my public projects.",
       "skillsLink": "Read about the project",
       "touchpoints": "You step in at three points: confirm the decisions, confirm the acceptance criteria, and read the decision list before you merge.",
-      "flowCaption": "{count} Skills in all; four of them carry a requirement through to merge"
+      "flowCaption": "{count} Skills in all; three of them carry a requirement through to merge",
+      "pluginsLink": "Read about the project",
+      "pluginsCodeLabel": "Three plugins included"
     },
     "devSkills": {
       "repoLink": "View source",
       "installLink": "Install and use",
       "flowTitle": "How a requirement gets done",
-      "flowIntro": "Each repository is prepared once. After that, every requirement goes through definition and delivery.",
+      "flowIntro": "Every requirement goes through two stages: definition & freeze, then delivery & verification.",
       "flowItem": "{title}. You: {you}.",
       "flowNote": "A few rules hold throughout. Every decision a person has to make, and every acceptance requirement, is settled at the start. At the end, a model from another family verifies against the acceptance criteria. In between, one owner does the work. Irreversible operations stay with you: merging, force-pushing a shared branch, deleting shared data, sending external messages, changing a shared environment.",
       "skillYou": "What you do: {you}.",
@@ -166,7 +161,7 @@
       "prereqTitle": "Before you start",
       "prereqParagraphsHtml": [
         "You need CLIs for models from two different families, installed and logged in; by default, Claude Code and Codex. The gap check and the final verification must come from the other family. With only one family available, the workflow stops at that step instead of checking with the same family.",
-        "You also need Node.js 24, git, and <code>gh</code> or <code>glab</code> for PRs, plus an app the agent can start, operate and observe from a worktree, which is what repo-readiness sets up. Plugin installs cover MCode, Claude Code and Codex; end-to-end tests have only been run in Claude Code and Codex."
+        "You also need Node.js 24, git, and <code>gh</code> or <code>glab</code> for PRs, plus an app the agent can start, operate and observe from a worktree (see <code>docs/repository-readiness.md</code> in the repository). Plugin installs cover MCode, Claude Code and Codex; end-to-end tests have only been run in Claude Code and Codex."
       ],
       "backLink": "Back to work"
     },
@@ -187,7 +182,7 @@
       "otherText": "{count} earlier articles, from code completion and AI code review to Java and developer tools, are on the Chinese site. They haven't been translated.",
       "otherLink": "中文文章",
       "relatedTitle": "From writing to tools",
-      "relatedText": "The workflow in the article is published as dev-skills."
+      "relatedText": "The workflow in the articles is published as dev-skills, alongside mcode-plugins for MCode themes and boot screens."
     },
     "article": {
       "breadcrumb": "Writing",
@@ -266,6 +261,24 @@
       ],
       "contactTitle": "Find me",
       "contactHtml": "Code is on GitHub, and new English writing goes on X. My Chinese posts are on WeChat and Xiaohongshu."
+    },
+    "mcodePlugins": {
+      "repoLink": "View source",
+      "installLink": "Install guide",
+      "itemsTitle": "Three plugins included",
+      "itemsIntro": "All three are zero-dependency local plugins (.minimax-plugin/plugin.json) built with Node.js 18+ and verified with built-in contrast and manifest tests.",
+      "itemSourceLink": "View plugin folder",
+      "artworkTitle": "Character assets & license",
+      "artworkParagraphs": [
+        "The octopus-girl/ folder holds the MCode Octopus Girl character sheets, tattoo master artwork, boot animation keyframes and generation prompts that produce the boot video and wallpapers.",
+        "Code and converter scripts are MIT-licensed; MCode Octopus Girl artwork and prompts are shared under CC BY 4.0, with upstream theme palette attributions recorded in NOTICE.md."
+      ],
+      "installTitle": "Install and enable",
+      "installParagraphsHtml": [
+        "Copy each plugin folder into <code>plugins/&lt;plugin-name&gt;/</code> under MCode's data directory (<code>~/.minimax</code> by default). Installing does not overwrite your active look automatically: open the plugin's settings panel in MCode and apply the theme, wallpaper or boot screen you want."
+      ],
+      "installButton": "See the install steps",
+      "backLink": "Back to work"
     }
   },
   "projects": [
@@ -273,20 +286,12 @@
       "slug": "dev-skills",
       "type": "REQUIREMENT TO PR",
       "summary": "From requirement to a verified, mergeable PR: a set of Skills for coding agents.",
-      "detail": "First, give the repository a verification environment the agent can start, operate and observe on its own. After that, one agent takes each requirement from start to finish and proves the result in the running app, and a model from another family verifies it independently. You step in at three points: confirm the decisions, confirm the acceptance criteria, and read the decision list before you merge.",
-      "updateNote": "dev-skills · Skill list updated for 0.25.0",
+      "detail": "Every decision a person has to make, and every acceptance requirement, is settled at the start. One agent then takes the requirement from start to finish and proves the result in the running app, and a model from another family verifies it independently. You step in at three points: confirm the decisions, confirm the acceptance criteria, and read the decision list before you merge.",
+      "updateNote": "dev-skills · aligned with 0.27.0 (8 Skills & four tech-diagram styles)",
       "catalog": [
         {
-          "name": "repo-readiness",
-          "step": "A Readiness",
-          "title": "Let agents verify on their own",
-          "description": "Done once per repository, or to bring an existing verification Skill and feature maps up to this format. Sets up the project's own verification Skill: isolated control commands for every entry point, so agents can start, operate and observe the app from a worktree, with feature maps of numbered criteria, scenario scripts with a runner, smoke tests, and a structure check in CI. Whatever the repository can't answer, it asks you in one batch.",
-          "you": "once per repository, answer what the repository can't tell it",
-          "example": "/dev-skills:repo-readiness The next requirement is <link or text>"
-        },
-        {
           "name": "core-grill",
-          "step": "B Define",
+          "step": "1 Define",
           "title": "Ask what only you can decide",
           "description": "At the start of a requirement, asks in rounds about the decisions that change what users see: interactions, copy, defaults, entry points, whether data can be lost. Each question comes with options, consequences and a recommendation. The agent settles implementation details itself and records them as defaults. It records the terms and ends with a decision summary for core-spec; a small requirement that touches no risky area can take the quick path and be implemented in the same session once you confirm.",
           "you": "answer the questions and confirm the decision summary once",
@@ -294,7 +299,7 @@
         },
         {
           "name": "core-spec",
-          "step": "B Define",
+          "step": "1 Define",
           "title": "Write down decisions and acceptance criteria",
           "description": "Turns the discussion and the decision summary into spec.md (decisions and constraints) and verify.md (acceptance requirements for automated delivery, including the verification depth: light or full), and has a model from another family check them clause by clause. Once you confirm, both files are frozen and committed to the feature branch, and a draft PR is opened. It can also produce just spec.md.",
           "you": "confirm spec.md and verify.md once",
@@ -302,7 +307,7 @@
         },
         {
           "name": "deliver",
-          "step": "C Deliver",
+          "step": "2 Deliver",
           "title": "One agent, all the way to a mergeable PR",
           "description": "From the frozen spec and verify, one owner implements milestone by milestone and runs the scenarios in the running app. Before a decision, it consults a model from another family, then makes the call and lists it at the top of the PR. Finally, a model from another family verifies the final code independently, and the owner works through CI and review until the PR can be merged.",
           "you": "read the decision list before merging, then merge",
@@ -334,9 +339,36 @@
         },
         {
           "name": "tech-diagram",
-          "title": "Hand-drawn technical diagrams",
-          "description": "Plans the figures a document needs, then draws rounded technical-pen hand-drawn v2 diagrams across 56 visual types (architecture, architecture delta, flows, sequences, state machines, schemas, packet layouts, Wardley maps, Sankey, axonometric views and statistical charts, plus opt-in crisp editorial rounded SVG, 9-role semantic SVG and classic serif sketchbook modes) from the sources it is given, as an editable HTML source and a layout-checked PNG.",
+          "title": "Deterministic technical diagrams",
+          "description": "Plans the figures a document needs, then draws deterministic diagrams across 56 visual types (architecture, architecture delta, flows, sequences, state machines, schemas, packet layouts, Wardley maps, Sankey, axonometric views and statistical charts) in four built-in styles — MiniMax Sketch (sketch, default), MiniMax Engineering (--style minimax), Morandi Blueprint (--style morandi) and Draft Sketch (--style draft) — as an editable HTML source and a layout-checked PNG.",
           "example": "/dev-skills:tech-diagram Draw an architecture diagram for this design doc: <path>"
+        }
+      ]
+    },
+    {
+      "slug": "mcode-plugins",
+      "type": "MCODE APPEARANCE PLUGINS",
+      "summary": "Appearance plugins for MiniMax Code: 9 calibrated themes, an octopus-girl boot screen with wallpapers, and a static DSH theme converter.",
+      "detail": "Built on MCode's plugin appearance extension points with zero third-party dependencies, automated WCAG contrast checks, and open character assets.",
+      "updateNote": "mcode-plugins · appearance plugins & Octopus Girl assets",
+      "items": [
+        {
+          "slug": "mcode-preset-themes",
+          "title": "9 calibrated preset themes",
+          "description": "Catppuccin, Dracula, Nord, Solarized, GitHub, One, Tokyo Night, Gruvbox and Rosé Pine, generated from palette definitions and checked by scripts/check-contrast.mjs.",
+          "install": "plugins/preset-themes/ → plugins/mcode-preset-themes/"
+        },
+        {
+          "slug": "mcode-octopus-boot",
+          "title": "Octopus Girl boot screen & wallpapers",
+          "description": "A boot video (boot.mp4) that dissolves seamlessly into the workspace, paired with 3 matching wallpapers; character sheets, keyframes and prompts are released under CC BY 4.0.",
+          "install": "plugins/octopus-boot/package/ → plugins/mcode-octopus-boot/"
+        },
+        {
+          "slug": "dsh-plugin-convert",
+          "title": "Static DSH theme converter",
+          "description": "A converter script and bundled Skill that statically translates DeepSeek Harness appearance plugins into MCode appearance plugins without running third-party scripts.",
+          "install": "plugins/dsh-plugin-convert/ → plugins/dsh-plugin-convert/"
         }
       ]
     }
@@ -377,14 +409,5 @@
     "bunny-attention-scaling",
     "gpt-63-astra-persistent-mode",
     "stop-babysitting-coding-agents"
-  ],
-  "contributions": [
-    {
-      "number": 280,
-      "title": "A slowdown, or a noisy machine?",
-      "summary": "Paired re-runs in performance CI, to tell a real regression apart from runner noise and from too little evidence.",
-      "detail": "The performance budgets stay the same. Routine checks warn on persistent noise; the full performance check still needs a clear result.",
-      "updateNote": "MiniMax Code · performance CI fix merged (PR #280)"
-    }
   ]
 }
