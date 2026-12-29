@@ -42,7 +42,7 @@ const fill = (text, values) =>
 const origin = `https://${site.filing.domain}/`;
 
 // One locale per language. English text overlays the language-neutral data in
-// site.json (repositories, revisions, filing, avatar), matched by slug, name or number.
+// site.json (repositories, revisions, filing, avatar), matched by slug or name.
 function englishLocale() {
   const projects = english.projects.map((p) => {
     const base = site.projects.find((zh) => zh.slug === p.slug);
@@ -54,17 +54,18 @@ function englishLocale() {
         throw new Error("site.en.json: dev-skills catalog must list the same Skills in the same order as site.json");
       merged.catalog = p.catalog.map((s, i) => ({ ...base.catalog[i], ...s }));
     }
+    if (base.items) {
+      const slugs = (list) => list.map((item) => item.slug).join(",");
+      if (!p.items || slugs(base.items) !== slugs(p.items))
+        throw new Error(`site.en.json: ${p.slug} items must list the same entries in the same order as site.json`);
+      merged.items = p.items.map((item, i) => ({ ...base.items[i], ...item }));
+    }
     return merged;
-  });
-  const contributions = english.contributions.map((c) => {
-    const base = site.contributions.find((zh) => zh.number === c.number);
-    if (!base) throw new Error(`site.en.json: unknown contribution #${c.number}`);
-    return { ...base, ...c };
   });
   for (const a of english.articles)
     if (a.zh && !site.articles.some((zh) => zh.slug === a.zh))
       throw new Error(`site.en.json: ${a.slug} points to missing Chinese article ${a.zh}`);
-  return { ...site, ...english, projects, contributions };
+  return { ...site, ...english, projects };
 }
 const locales = {
   zh: { ...site, code: "zh", lang: "zh-CN", prefix: "", other: "en", label: "中文" },
@@ -161,9 +162,12 @@ async function build(L) {
   const t = L.pages;
   const project = (slug) => L.projects.find((p) => p.slug === slug);
   const skills = project("dev-skills");
+  const plugins = project("mcode-plugins");
   const flowSkills = skills.catalog.filter((skill) => skill.group === "flow");
   const skillSource = (name) =>
     `${skills.repo}/blob/${skills.revision}/skills/${name}/SKILL.md`;
+  const pluginSource = (path) =>
+    `${plugins.repo}/tree/${plugins.revision}/${path}`;
 
   const { base: rootBase, home: rootHome } = relative(L, pathFor(L, "home"));
   pages.push({
@@ -183,7 +187,9 @@ async function build(L) {
 
   function projects(home) {
     const p = t.projects;
-    return `<article class="featured"><div class="featured-copy"><span class="eyebrow">01 / ${esc(skills.type)}</span><h3>${esc(skills.name)}</h3><p>${esc(skills.summary)}</p><p>${esc(p.touchpoints)}</p>${link(home + "projects/dev-skills/", esc(p.skillsLink))}</div><figure class="flow-figure"><ol>${flowSkills.map((skill) => `<li><span>${esc(skill.step)}</span><div><code>/dev-skills:${esc(skill.name)}</code><p>${esc(skill.title)}</p></div></li>`).join("")}</ol><figcaption>${esc(fill(p.flowCaption, { count: skills.catalog.length }))}</figcaption></figure></article>`;
+    const featuredCard = `<article class="featured"><div class="featured-copy"><span class="eyebrow">01 / ${esc(skills.type)}</span><h3>${esc(skills.name)}</h3><p>${esc(skills.summary)}</p><p>${esc(p.touchpoints)}</p>${link(home + "projects/dev-skills/", esc(p.skillsLink))}</div><figure class="flow-figure"><ol>${flowSkills.map((skill) => `<li><span>${esc(skill.step)}</span><div><code>/dev-skills:${esc(skill.name)}</code><p>${esc(skill.title)}</p></div></li>`).join("")}</ol><figcaption>${esc(fill(p.flowCaption, { count: skills.catalog.length }))}</figcaption></figure></article>`;
+    const pluginsCard = `<article class="skill-card"><div><span class="eyebrow">02 / ${esc(plugins.type)}</span><h3>${esc(plugins.name)}</h3><p>${esc(plugins.summary)}</p>${link(home + "projects/mcode-plugins/", esc(p.pluginsLink))}</div><div class="skill-code" aria-label="${esc(p.pluginsCodeLabel)}">${plugins.items.map((item) => `<code><span>${esc(item.slug)}</span> ${esc(item.title)}</code>`).join("")}</div></article>`;
+    return featuredCard + pluginsCard;
   }
 
   function articleRows(home) {
@@ -220,7 +226,21 @@ async function build(L) {
     skills.summary,
     "projects/",
     (h) =>
-      `<section class="page-intro project-intro"><div class="breadcrumb"><a href="${h}projects/">${esc(t.projects.title)}</a><span>/</span><span>${esc(skills.name)}</span></div><p class="eyebrow">${esc(skills.type)}</p><h1>${esc(skills.name)}</h1><p class="lead">${esc(skills.summary)}<br>${esc(skills.detail)}</p><div class="actions">${link(skills.repo, esc(ds.repoLink), "button")}${link(projectDocs(skills) + "#install", esc(ds.installLink))}</div>${source(L, skills)}</section><section class="detail-grid"><h2>${esc(ds.flowTitle)}</h2><div class="detail-body"><p>${esc(ds.flowIntro)}</p><ol class="step-list">${flowSkills.map((skill) => `<li><h3>${esc(skill.step)} · <a href="#${esc(skill.name)}">${esc(skill.name)}</a></h3><p>${esc(fill(ds.flowItem, { title: skill.title, you: skill.you }))}</p></li>`).join("")}</ol><p class="note">${esc(ds.flowNote)}</p></div></section>${flowSkills.map((skill) => `<section class="detail-grid" id="${esc(skill.name)}"><h2>${esc(skill.step)} / ${esc(skill.title)}</h2><div class="detail-body"><h3>${esc(skill.name)}</h3><p>${esc(skill.description)}</p><p>${esc(fill(ds.skillYou, { you: skill.you }))}</p><pre><code>${esc(skill.example)}</code></pre><div class="actions">${link(skillSource(skill.name), esc(ds.skillSourceLink))}</div></div></section>`).join("")}<section class="detail-grid"><h2>${esc(ds.supportTitle)}</h2><div class="detail-body"><p>${esc(ds.supportIntro)}</p><ol class="step-list">${skills.catalog.filter((skill) => skill.group === "support").map(skillEntry).join("")}</ol></div></section><section class="detail-grid"><h2>${esc(ds.standaloneTitle)}</h2><div class="detail-body"><p>${esc(ds.standaloneIntro)}</p><ol class="step-list">${skills.catalog.filter((skill) => skill.group === "standalone").map(skillEntry).join("")}</ol></div></section><section class="detail-grid"><h2>${esc(ds.installTitle)}</h2><div class="detail-body">${paragraphs(ds.installParagraphsHtml, true)}<div class="actions">${link(projectDocs(skills) + "#install", esc(ds.installButton), "button")}</div></div></section><section class="detail-grid"><h2>${esc(ds.prereqTitle)}</h2><div class="detail-body">${paragraphs(ds.prereqParagraphsHtml, true)}</div></section><div class="related">${link(h + "projects/", esc(ds.backLink))}</div>`,
+      `<section class="page-intro project-intro"><div class="breadcrumb"><a href="${h}projects/">${esc(t.projects.title)}</a><span>/</span><span>${esc(skills.name)}</span></div><p class="eyebrow">${esc(skills.type)}</p><h1>${esc(skills.name)}</h1><p class="lead">${esc(skills.summary)}<br>${esc(skills.detail)}</p><div class="actions">${link(skills.repo, esc(ds.repoLink), "button")}${link(projectDocs(skills) + "#install", esc(ds.installLink))}</div>${source(L, skills)}</section><section class="detail-grid"><h2>${esc(ds.flowTitle)}</h2><div class="detail-body"><p>${esc(ds.flowIntro)}</p><ol class="step-list">${flowSkills.map((skill) => `<li><h3>${esc(skill.step)} · <a href="#${esc(skill.name)}">${esc(skill.name)}</a></h3><p>${esc(fill(ds.flowItem, { title: skill.title, you: skill.you }))}</p></li>`).join("")}</ol><p class="note">${esc(ds.flowNote)}</p></div></section>${flowSkills.map((skill) => `<section class="detail-grid" id="${esc(skill.name)}"><h2>${esc(skill.step)} / ${esc(skill.title)}</h2><div class="detail-body"><h3>${esc(skill.name)}</h3><p>${esc(skill.description)}</p><p>${esc(fill(ds.skillYou, { you: skill.you }))}</p><pre><code>${esc(skill.example)}</code></pre><div class="actions">${link(skillSource(skill.name), esc(ds.skillSourceLink))}</div></div></section>`).join("")}<section class="detail-grid"><h2>${esc(ds.supportTitle)}</h2><div class="detail-body"><p>${esc(ds.supportIntro)}</p><ol class="step-list">${skills.catalog.filter((skill) => skill.group === "support").map(skillEntry).join("")}</ol></div></section><section class="detail-grid"><h2>${esc(ds.standaloneTitle)}</h2><div class="detail-body"><p>${esc(ds.standaloneIntro)}</p><ol class="step-list">${skills.catalog.filter((skill) => skill.group === "standalone").map(skillEntry).join("")}</ol></div></section><section class="detail-grid"><h2>${esc(ds.installTitle)}</h2><div class="detail-body">${paragraphs(ds.installParagraphsHtml, true)}<div class="actions">${link(projectDocs(skills) + "#install", esc(ds.installButton), "button")}</div></div></section><section class="detail-grid"><h2>${esc(ds.prereqTitle)}</h2><div class="detail-body">${paragraphs(ds.prereqParagraphsHtml, true)}</div></section><div class="related">${link(h + "projects/", esc(ds.backLink))}${link(h + "projects/mcode-plugins/", plugins.name)}</div>`,
+  );
+
+  const mp = t.mcodePlugins;
+  const pluginEntry = (item) =>
+    `<li id="${esc(item.slug)}"><h3>${esc(item.slug)} · ${esc(item.title)}</h3><p>${esc(item.description)}</p><pre><code>${esc(item.install)}</code></pre><a href="${pluginSource(item.path)}">${esc(mp.itemSourceLink)} ↗</a></li>`;
+  const pluginInstallAnchor = L.code === "zh" ? "#%E5%AE%89%E8%A3%85" : "#%E5%AE%89%E8%A3%85";
+  page(
+    L,
+    "project:mcode-plugins",
+    plugins.name,
+    plugins.summary,
+    "projects/",
+    (h) =>
+      `<section class="page-intro project-intro"><div class="breadcrumb"><a href="${h}projects/">${esc(t.projects.title)}</a><span>/</span><span>${esc(plugins.name)}</span></div><p class="eyebrow">${esc(plugins.type)}</p><h1>${esc(plugins.name)}</h1><p class="lead">${esc(plugins.summary)}<br>${esc(plugins.detail)}</p><div class="actions">${link(plugins.repo, esc(mp.repoLink), "button")}${link(projectDocs(plugins) + pluginInstallAnchor, esc(mp.installLink))}</div>${source(L, plugins)}</section><section class="detail-grid"><h2>${esc(mp.itemsTitle)}</h2><div class="detail-body"><p>${esc(mp.itemsIntro)}</p><ol class="step-list">${plugins.items.map(pluginEntry).join("")}</ol></div></section><section class="detail-grid"><h2>${esc(mp.artworkTitle)}</h2><div class="detail-body">${paragraphs(mp.artworkParagraphs)}</div></section><section class="detail-grid"><h2>${esc(mp.installTitle)}</h2><div class="detail-body">${paragraphs(mp.installParagraphsHtml, true)}<div class="actions">${link(projectDocs(plugins) + pluginInstallAnchor, esc(mp.installButton), "button")}</div></div></section><div class="related">${link(h + "projects/", esc(mp.backLink))}${link(h + "projects/dev-skills/", skills.name)}</div>`,
   );
 
   const w = t.writing;
@@ -234,7 +254,7 @@ async function build(L) {
     w.description,
     "writing/",
     (h, b) =>
-      `<section class="page-intro"><p class="eyebrow">${esc(w.eyebrow)}</p><h1>${esc(w.h1)}</h1><p class="lead">${w.leadHtml}</p></section>${articleFilters()}<section class="section project-list article-library" aria-label="${esc(w.listLabel)}">${articleRows(h)}</section>${otherLanguage(b)}<section class="detail-grid"><h2>${esc(w.relatedTitle)}</h2><div class="detail-body"><p>${esc(w.relatedText)}</p><div class="actions">${link(h + "projects/dev-skills/", "dev-skills")}</div></div></section>`,
+      `<section class="page-intro"><p class="eyebrow">${esc(w.eyebrow)}</p><h1>${esc(w.h1)}</h1><p class="lead">${w.leadHtml}</p></section>${articleFilters()}<section class="section project-list article-library" aria-label="${esc(w.listLabel)}">${articleRows(h)}</section>${otherLanguage(b)}<section class="detail-grid"><h2>${esc(w.relatedTitle)}</h2><div class="detail-body"><p>${esc(w.relatedText)}</p><div class="actions">${link(h + "projects/dev-skills/", "dev-skills")}${link(h + "projects/mcode-plugins/", "mcode-plugins")}</div></div></section>`,
   );
 
   const ar = t.article;
