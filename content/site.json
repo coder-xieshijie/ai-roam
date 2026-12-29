@@ -69,7 +69,7 @@
       "descriptionHtml": "视频和游戏还在做，做好了放上来。<br>现在这里有我开源的 Skills 和写过的文章。",
       "primary": "开始探索",
       "secondary": "先读一篇文章",
-      "secondaryPath": "writing/bunny-attention-scaling/",
+      "secondaryPath": "writing/bunny-system-architecture/",
       "avatarAlt": "谢世杰",
       "greeting": "你好，我是谢世杰。",
       "role": "MiniMax Code 高级研发工程师。",
@@ -135,13 +135,6 @@
       ],
       "signature": "谢世杰 / AI游民"
     },
-    "contributions": {
-      "eyebrow": "CONTRIBUTING IN THE OPEN",
-      "title": "开源贡献",
-      "text": "把真实问题，带回共同维护的工具。",
-      "merged": "已合入",
-      "link": "查看这次贡献"
-    },
     "updates": {
       "eyebrow": "RECENT NOTES",
       "title": "最近的记录",
@@ -159,19 +152,21 @@
   "pages": {
     "projects": {
       "title": "作品",
-      "description": "dev-skills：从需求到可合入 PR 的 Agent 工作流。",
+      "description": "dev-skills 与 mcode-plugins：从需求到可合入 PR 的 Agent 工作流，以及 MCode 外观插件合集。",
       "eyebrow": "WORK / OPEN SOURCE",
       "h1": "让想法，进入实际工作。",
-      "leadHtml": "一套从需求走到可合入 PR 的 Skills。<br>这里是我公开的作品。",
+      "leadHtml": "一套从需求走到可合入 PR 的 Skills，和一组给 MCode 用的外观插件。<br>这里是我公开维护的作品。",
       "skillsLink": "了解项目",
       "touchpoints": "人只在三处介入：确认决定，确认验收标准，合入前读一遍决定清单。",
-      "flowCaption": "共 {count} 个 Skills，其中四个串起从需求到合入的流程"
+      "flowCaption": "共 {count} 个 Skills，其中三个串起从需求到合入的流程",
+      "pluginsLink": "了解项目",
+      "pluginsCodeLabel": "包含的三个插件"
     },
     "devSkills": {
       "repoLink": "查看源码",
       "installLink": "安装与使用",
       "flowTitle": "一个需求怎样走完",
-      "flowIntro": "每个仓库先做一次准备，之后每个需求依次经过定义和交付。",
+      "flowIntro": "每个需求依次经过定义与冻结、交付与验证两个阶段。",
       "flowItem": "{title}。你：{you}。",
       "flowNote": "几条约定贯穿全程：要人决定的事和验收要求在开头定全，结尾由另一家模型按验收标准验证，中间交给一个 owner 做完；合入、强推共享分支、删除共享数据、对外发消息、改共享环境，这些不可逆操作留给你。",
       "skillYou": "你要做的：{you}。",
@@ -189,7 +184,7 @@
       "prereqTitle": "使用前的前提",
       "prereqParagraphsHtml": [
         "需要两个不同家族模型的 CLI，都装好并登录，默认是 Claude Code 和 Codex。查漏和最终验证必须由另一家模型来做；只有一家可用时，流程会停在那一步，不会降级成同家族检查。",
-        "还需要 Node.js 24、git，以及开 PR 用的 <code>gh</code> 或 <code>glab</code>；再加一个 Agent 能在 worktree 里启动、操作、观察的应用，这正是 repo-readiness 要搭的。插件安装支持 MCode、Claude Code 和 Codex；端到端测试目前只在 Claude Code 和 Codex 上做过。"
+        "还需要 Node.js 24、git，以及开 PR 用的 <code>gh</code> 或 <code>glab</code>；再加一个 Agent 能在 worktree 里启动、操作、观察的应用（环境准备指南见仓库 <code>docs/repository-readiness.md</code>）。插件安装支持 MCode、Claude Code 和 Codex；端到端测试目前只在 Claude Code 和 Codex 上做过。"
       ],
       "backLink": "返回作品"
     },
@@ -207,7 +202,7 @@
       "counter": "{topic} · {count} 篇",
       "listLabel": "文章列表",
       "relatedTitle": "从实践继续读",
-      "relatedText": "方法也会写进工具。从需求到可合入 PR 的流程，可以看 dev-skills。"
+      "relatedText": "方法与审美也会写进工具：从需求到可合入 PR 的流程可以看 dev-skills，MCode 的主题与开机动画可以看 mcode-plugins。"
     },
     "article": {
       "breadcrumb": "文章",
@@ -286,6 +281,24 @@
       ],
       "contactTitle": "找到我",
       "contactHtml": "代码放在 GitHub，英文内容发在 X，中文内容发在公众号和小红书。公众号名称可以点下面的按钮复制，再到微信里搜索。"
+    },
+    "mcodePlugins": {
+      "repoLink": "查看源码",
+      "installLink": "安装说明",
+      "itemsTitle": "包含的三个插件",
+      "itemsIntro": "三个插件都是 MiniMax 格式的本地插件（.minimax-plugin/plugin.json），没有第三方运行时依赖，只需 Node.js 18+ 即可构建与自检。",
+      "itemSourceLink": "查看插件目录",
+      "artworkTitle": "角色素材与许可",
+      "artworkParagraphs": [
+        "仓库内的 octopus-girl/ 保存了「MCode 章鱼少女」的设定图、刺青母版、启动动画关键帧与生成提示词，章鱼开机插件的成片与壁纸均出自这组母版。",
+        "插件与转换脚本代码采用 MIT 协议；「MCode 章鱼少女」角色美术与提示词按 CC BY 4.0 协议开放，预设主题色板与 DSH 默认色阶的来源均登记在仓库 NOTICE.md 中。"
+      ],
+      "installTitle": "安装与启用",
+      "installParagraphsHtml": [
+        "把对应插件目录复制到 MCode 数据目录的 <code>plugins/&lt;插件名&gt;/</code> 下（默认在用户主目录的 <code>.minimax</code> 下），MCode 会自动扫描并启用插件。安装不会自动覆盖当前界面，打开插件详情页的设置区，按需点击主题、壁纸或开机画面的「应用」即可。"
+      ],
+      "installButton": "查看安装步骤",
+      "backLink": "返回作品"
     }
   },
   "projects": [
@@ -294,25 +307,16 @@
       "name": "dev-skills",
       "type": "REQUIREMENT TO PR",
       "summary": "从需求到验证过、可合入的 PR：一套给编程 Agent 用的 Skills。",
-      "detail": "先给仓库搭一个 Agent 能自己启动、操作、观察的验证环境；之后每个需求由一个 Agent 从头做到尾，在运行的应用里证明结果，再由另一家模型独立验证。人只在三处介入：确认决定，确认验收标准，合入前读一遍决定清单。",
+      "detail": "每个需求在开头把要人决定的事和验收标准一次定全，之后由一个 Agent 从头做到尾、在运行的应用里证明结果，再由另一家模型独立验证。人只在三处介入：确认决定，确认验收标准，合入前读一遍决定清单。",
       "repo": "https://github.com/coder-xieshijie/dev-skills",
-      "revision": "aaa962ce1f4c89859f6970b23edf5bbf9c57a015",
-      "updated": "2026-12-09",
-      "updateNote": "dev-skills · Skill 清单对齐 0.25.0",
+      "revision": "15d5adfe9e79a1df8eb5ffd6755698b12b29ad8d",
+      "updated": "2026-12-29",
+      "updateNote": "dev-skills · 对齐 0.27.0（8 个 Skills 与 tech-diagram 四风格）",
       "catalog": [
-        {
-          "name": "repo-readiness",
-          "group": "flow",
-          "step": "A 仓库准备",
-          "title": "让 Agent 能自己验证",
-          "description": "每个仓库做一次，也可以把已有的验证 Skill 和功能地图升级到这个格式。搭好项目自己的验证 Skill：每个入口都有隔离的控制命令，Agent 能在 worktree 里启动、操作、观察应用；配上带判据编号的功能地图、场景脚本与 runner、冒烟集，以及 CI 里的结构检查。仓库里查不到的事，一次问清。",
-          "you": "每个仓库一次，回答仓库里查不到的事",
-          "example": "/dev-skills:repo-readiness 下一个需求是 <链接或原文>"
-        },
         {
           "name": "core-grill",
           "group": "flow",
-          "step": "B 定义",
+          "step": "1 定义",
           "title": "把要你定的事问清楚",
           "description": "需求开始时逐轮追问会改变用户可见结果的决定，比如交互、文案、默认值、入口、数据会不会丢。每个问题给出选项、后果和推荐答案；实现细节由 Agent 自己定，记成默认决定。最后写好术语，整理成一份决定汇总交给 core-spec；不涉及高风险领域的小需求可以走快速档，确认后在同一会话里直接实现。",
           "you": "回答问题，确认一次决定汇总",
@@ -321,7 +325,7 @@
         {
           "name": "core-spec",
           "group": "flow",
-          "step": "B 定义",
+          "step": "1 定义",
           "title": "写下决定和验收标准",
           "description": "把讨论和决定汇总收敛成 spec.md（决定与约束）和 verify.md（自动交付用的验收要求，写明验证档位：轻档或完整档），请另一家模型逐条查漏。确认后两份文件冻结，提交到需求分支，开 Draft PR。也可以只产出 spec。",
           "you": "确认一次 spec 和 verify",
@@ -330,7 +334,7 @@
         {
           "name": "deliver",
           "group": "flow",
-          "step": "C 交付",
+          "step": "2 交付",
           "title": "一个 Agent 做到可合入",
           "description": "依据冻结的 spec 和 verify，由一个 owner 逐个里程碑实现，并在运行的应用里跑场景。要定的事先问另一家模型，再自己决定，列进 PR 最前面的决定清单。最后由另一家模型对最终代码独立验证，处理完 CI 和评审，做到可合入。",
           "you": "合入前读决定清单，然后合入",
@@ -367,14 +371,57 @@
         {
           "name": "tech-diagram",
           "group": "standalone",
-          "title": "画手绘风格的技术图",
-          "description": "先规划一份文档需要哪些图，再按给定的材料默认绘制圆角工程笔手绘 v2 技术与定量图（覆盖架构、架构变更对比、流程、时序、状态机、数据模型、协议位图、Wardley 地图、桑基、轴测爆炸图与统计图表等 56 种视觉图型，并内置圆角社论风内联 SVG、9 角色莫兰迪语义圆角 SVG 与经典衬线手绘本三种可选模式），产出可编辑的 HTML 源文件与经脚本检查布局的 PNG，并与正文逐项对照。",
+          "title": "画确定性工程技术图",
+          "description": "先规划一份文档需要哪些图，再按给定的材料绘制确定性技术与定量图：默认使用 MiniMax 手绘（sketch），并内置 MiniMax 工程（--style minimax）、莫兰迪蓝图（--style morandi）和草稿手绘（--style draft），覆盖架构、架构变更对比、流程、时序、状态机、数据模型、协议位图、Wardley 地图、桑基、轴测图与统计图表等 56 种视觉图型，产出可编辑的 HTML 源文件与经脚本检查布局的 PNG。",
           "example": "/dev-skills:tech-diagram 给这份设计文档画一张架构图：<文档路径>"
+        }
+      ]
+    },
+    {
+      "slug": "mcode-plugins",
+      "name": "mcode-plugins",
+      "type": "MCODE APPEARANCE PLUGINS",
+      "summary": "给 MiniMax Code 用的外观插件合集：9 套预设主题、章鱼少女开机动画与壁纸，以及 DSH 静态皮肤转换器。",
+      "detail": "用 MCode 的插件外观扩展点交付主题、字体、壁纸与开机画面，零第三方依赖，包含对比度自动检查与「MCode 章鱼少女」角色母版素材。",
+      "repo": "https://github.com/coder-xieshijie/mcode-plugins",
+      "revision": "3df9d80aede2f691c6f09c44cb8a3e9ebfc89b73",
+      "updated": "2026-12-20",
+      "updateNote": "mcode-plugins · MCode 外观插件合集与章鱼少女素材",
+      "items": [
+        {
+          "slug": "mcode-preset-themes",
+          "path": "plugins/preset-themes",
+          "title": "9 套预设编辑器主题",
+          "description": "包含 Catppuccin、Dracula、Nord、Solarized、GitHub、One、Tokyo Night、Gruvbox 与 Rosé Pine 九套配色，由色板脚本统一生成并通过对比度检查（scripts/check-contrast.mjs）。",
+          "install": "plugins/preset-themes/ → plugins/mcode-preset-themes/"
+        },
+        {
+          "slug": "mcode-octopus-boot",
+          "path": "plugins/octopus-boot",
+          "title": "章鱼少女开机动画与壁纸",
+          "description": "开机视频（boot.mp4）在片尾自然溶解进主界面，配套 3 张章鱼少女壁纸；设定图、刺青母版、关键帧与提示词按 CC BY 4.0 协议开放。",
+          "install": "plugins/octopus-boot/package/ → plugins/mcode-octopus-boot/"
+        },
+        {
+          "slug": "dsh-plugin-convert",
+          "path": "plugins/dsh-plugin-convert",
+          "title": "DSH 插件静态转换器",
+          "description": "附带转换脚本与 Skill，把 DeepSeek Harness 插件静态转换为 MCode 外观插件，不执行第三方安装脚本。",
+          "install": "plugins/dsh-plugin-convert/ → plugins/dsh-plugin-convert/"
         }
       ]
     }
   ],
   "articles": [
+    {
+      "slug": "bunny-system-architecture",
+      "title": "面向人类注意力的 Harness 工程：拆解 MiniMax Bunny 的核心机制",
+      "summary": "算力与并发会话有 Scaling Law，唯独人的单核注意力没有。围绕全局架构与受控实验，拆解常驻 AI 工作管家 Bunny 的 Inbox/Outbox 事件底座、60% 异步软压缩、90/10 模型分工与两步交付验收。",
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "topic": "AI 实践",
+      "reading": "18 分钟"
+    },
     {
       "slug": "gpt-63-astra-persistent-mode",
       "title": "一个回合跑 24 小时：从 Codex 源码拆解 GPT-6.3 Astra 的 Persistent 模式",
@@ -1125,21 +1172,9 @@
       ]
     }
   ],
-  "contributions": [
-    {
-      "project": "MiniMax Code",
-      "number": 280,
-      "title": "性能变慢，还是机器在波动？",
-      "summary": "为性能 CI 增加成对复测，区分真实回退、环境波动与证据不足。",
-      "detail": "保留原有性能预算。常规检查遇到持续噪声时给出警告，完整性能检查仍要求明确结果。",
-      "merged": "2026-09-21",
-      "url": "https://github.com/MiniMax-AI/minimax-code/pull/280",
-      "updateNote": "MiniMax Code · 性能 CI 改进 PR #280 合入"
-    }
-  ],
   "featuredArticles": [
-    "bunny-attention-scaling",
+    "bunny-system-architecture",
     "gpt-63-astra-persistent-mode",
-    "prompt-context-harness"
+    "bunny-attention-scaling"
   ]
 }
